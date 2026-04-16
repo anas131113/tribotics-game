@@ -1,0 +1,470 @@
+[
+  {
+    "query": "Mars rover on surface of Mars",
+    "image_info": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg/960px-Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg",
+      "img_format": "JPEG",
+      "mode": "RGB",
+      "file_size": 402167,
+      "width": 960,
+      "height": 1323,
+      "total_pixels": 1270080,
+      "basic_score": 0.9108828810404073,
+      "file_name": "nasa-mars-rover-curiosity-surface-selfie.jpg"
+    },
+    "llm_score": {
+      "success": true,
+      "relevance_score": 100.0,
+      "clarity_score": 95.0,
+      "watermark_score": 100.0,
+      "overall_score": 98.0,
+      "explanation": "This is an authentic, high-resolution NASA selfie of the Curiosity rover on the Martian surface. it perfectly matches the search query and prompt with exceptional detail and no watermarks.",
+      "file_name": "nasa-mars-rover-curiosity-surface-selfie.jpg",
+      "caption": "A detailed selfie of NASA's Mars rover Curiosity, captured on the Martian surface. The image shows the rover's mast, scientific instruments, and rugged wheels resting on the reddish-brown, rocky terrain of Gale Crater under a hazy orange sky.",
+      "recommend": true,
+      "error": ""
+    }
+  },
+  {
+    "query": "Mars rover on surface of Mars",
+    "image_info": {
+      "url": "https://cdn.mos.cms.futurecdn.net/n7CYgJw4nijqUgSKdtm9aW.jpg",
+      "img_format": "JPEG",
+      "mode": "RGB",
+      "file_size": 2099504,
+      "width": 1635,
+      "height": 920,
+      "total_pixels": 1504200,
+      "basic_score": 0.8204529697369245,
+      "file_name": "nasa-mars-rover-curiosity-surface-selfie.jpg_3a"
+    },
+    "llm_score": {
+      "success": true,
+      "relevance_score": 100.0,
+      "clarity_score": 95.0,
+      "watermark_score": 100.0,
+      "overall_score": 98.0,
+      "explanation": "This is an authentic, high-quality image of NASA's Curiosity rover on the Martian surface. It perfectly matches both the search query and the prompt. The clarity is excellent, showing intricate details of the rover's mechanics and the surrounding terrain, and there are no watermarks.",
+      "file_name": "nasa-mars-rover-curiosity-surface-selfie.jpg",
+      "caption": "A detailed selfie of NASA's Curiosity Mars rover on the dusty, rock-strewn surface of Mars, capturing its scientific instruments and the expansive Martian landscape under a hazy orange sky.",
+      "recommend": true,
+      "error": ""
+    }
+  },
+  {
+    "query": "Mars rover on surface of Mars",
+    "image_info": {
+      "url": "https://www.sciencelearn.org.nz/_next/image?url=https%3A%2F%2Fwww.datocms-assets.com%2F117510%2F1722389708-slh_news34_curiosity_rover_original.jpg%3Fw%3D1840%26h%3D1034.816&w=1920&q=85",
+      "img_format": "JPEG",
+      "mode": "RGB",
+      "file_size": 256918,
+      "width": 1840,
+      "height": 1035,
+      "total_pixels": 1904400,
+      "basic_score": 0.7792053760623006,
+      "file_name": "nasa-mars-rover-curiosity-surface.jpg"
+    },
+    "llm_score": {
+      "success": true,
+      "relevance_score": 100.0,
+      "clarity_score": 95.0,
+      "watermark_score": 100.0,
+      "overall_score": 96.0,
+      "explanation": "The image perfectly matches the search query and prompt, depicting a high-fidelity representation of the NASA Curiosity rover on the Martian surface. The clarity is excellent, and there are no distracting watermarks.",
+      "file_name": "nasa-mars-rover-curiosity-surface.jpg",
+      "caption": "A detailed 3D illustration of the NASA Mars rover Curiosity using its robotic arm to inspect a rock on the dusty, orange surface of Mars against a backdrop of hills and a hazy sky.",
+      "recommend": true,
+      "error": ""
+    }
+  },
+  {
+    "query": "Mars rover on surface of Mars",
+    "image_info": {
+      "url": "https://science.nasa.gov/wp-content/uploads/2017/11/pia24543-curiosity-selfie-1920x640-1.jpg",
+      "img_format": "JPEG",
+      "mode": "RGB",
+      "file_size": 148608,
+      "width": 1920,
+      "height": 640,
+      "total_pixels": 1228800,
+      "basic_score": 0.8548592019903337,
+      "file_name": "nasa-curiosity-rover-mars-surface-panorama.jpg"
+    },
+    "llm_score": {
+      "success": true,
+      "relevance_score": 100.0,
+      "clarity_score": 90.0,
+      "watermark_score": 100.0,
+      "overall_score": 95.0,
+      "explanation": "The image is a perfect representation of the search query and prompt. It shows the Curiosity rover in high detail on the Martian surface, featuring a wide panoramic view of the landscape. There are no watermarks, and the clarity is excellent for a stitched panoramic image.",
+      "file_name": "nasa-curiosity-rover-mars-surface-panorama.jpg",
+      "caption": "A wide-angle panoramic view of the NASA Mars rover Curiosity on the rocky and sandy surface of Mars, featuring layered rock formations and hills under a dusty orange sky.",
+      "recommend": true,
+      "error": ""
+    }
+  },
+  {
+    "query": "Mars rover on surface of Mars",
+    "image_info": {
+      "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/imagesmsl20200304PIA23623-16.jpg",
+      "img_format": "JPEG",
+      "mode": "RGB",
+      "file_size": 375559,
+      "width": 1600,
+      "height": 900,
+      "total_pixels": 1440000,
+      "basic_score": 0.910908074455936,
+      "file_name": "nasa-curiosity-rover-mars-surface-panorama.jpg_af"
+    },
+    "llm_score": {
+      "success": true,
+      "relevance_score": 100.0,
+      "clarity_score": 90.0,
+      "watermark_score": 100.0,
+      "overall_score": 92.0,
+      "explanation": "This is an authentic NASA panoramic image taken from the surface of Mars. It perfectly matches the search query and prompt, showing the rocky Martian terrain with parts of the rover visible in the bottom corners. The clarity is excellent for a composite image, although the black borders are a characteristic of the stitching process used for these scientific panoramas.",
+      "file_name": "nasa-curiosity-rover-mars-surface-panorama.jpg",
+      "caption": "A wide panoramic view of the rocky Martian landscape captured by NASA's Curiosity rover, featuring the rugged terrain of Gale Crater and distant hills under a dusty sky.",
+      "recommend": true,
+      "error": ""
+    }
+  },
+  {
+    "query": "Robot exploring arctic ice environment",
+    "image_info": {
+      "url": "https://news.cornell.edu/sites/default/files/styles/full_size/public/0302_icefin_0.jpg?itok=V5_it9gC",
+      "img_format": "JPEG",
+      "mode": "RGB",
+      "file_size": 178028,
+      "width": 1200,
+      "height": 675,
+      "total_pixels": 810000,
+      "basic_score": 0.9269925918535634,
+      "file_name": "arctic-exploration-robot-ice-shelf.jpg"
+    },
+    "llm_score": {
+      "success": true,
+      "relevance_score": 95.0,
+      "clarity_score": 92.0,
+      "watermark_score": 100.0,
+      "overall_score": 93.0,
+      "explanation": "The image perfectly depicts an arctic exploration robot, specifically a sub-ice rover or AUV, covered in frost and ice. It is highly relevant to the search query and prompt, showing the technical details of the sensors and cameras used in such harsh environments. The clarity is excellent with a professional shallow depth of field.",
+      "file_name": "arctic-exploration-robot-ice-shelf.jpg",
+      "caption": "A close-up photograph of a yellow arctic exploration robot covered in ice crystals, featuring various sensors, cameras, and specialized equipment for under-ice research.",
+      "recommend": true,
+      "error": ""
+    }
+  },
+  {
+    "query": "Robot exploring arctic ice environment",
+    "image_info": {
+      "url": "https://news.cornell.edu/sites/default/files/styles/full_size/public/0302_icefin_group_0.jpg?itok=zu66tRRT",
+      "img_format": "JPEG",
+      "mode": "RGB",
+      "file_size": 309865,
+      "width": 960,
+      "height": 1200,
+      "total_pixels": 1152000,
+      "basic_score": 0.9224926543810095,
+      "file_name": "arctic-research-team-robotic-exploration-probe.jpg"
+    },
+    "llm_score": {
+      "success": true,
+      "relevance_score": 90.0,
+      "clarity_score": 95.0,
+      "watermark_score": 100.0,
+      "overall_score": 92.0,
+      "explanation": "The image is highly relevant as it shows a research team with a specialized yellow robotic probe used for Arctic or Antarctic exploration. While the robot is shown inside a staging tent rather than actively 'exploring' the ice shelf, the context is clear and authentic. The clarity and composition are excellent.",
+      "file_name": "arctic-research-team-robotic-exploration-probe.jpg",
+      "caption": "A team of five researchers in winter gear poses with a tall, yellow autonomous underwater vehicle (AUV) designed for ice shelf exploration inside an orange expedition tent.",
+      "recommend": true,
+      "error": ""
+    }
+  },
+  {
+    "query": "Robot exploring arctic ice environment",
+    "image_info": {
+      "url": "https://www.reuters.com/resizer/v2/BUXHV3TRAFIXPIYAEKW47TVRD4.jpg?auth=a9b8a23744298940f818e9b85ae44898e792d1c549b6def17587d958acfd2650&height=1200&width=1200&quality=80&smart=true",
+      "img_format": "JPEG",
+      "mode": "RGB",
+      "file_size": 178996,
+      "width": 1200,
+      "height": 1200,
+      "total_pixels": 1440000,
+      "basic_score": 0.8854783141647479,
+      "file_name": "arctic-exploration-ice-shelf-scientific-probe.jpg"
+    },
+    "llm_score": {
+      "success": true,
+      "relevance_score": 90.0,
+      "clarity_score": 95.0,
+      "watermark_score": 100.0,
+      "overall_score": 92.0,
+      "explanation": "The image is a high-quality, professional photograph depicting scientific arctic exploration. It shows a team deploying a cylindrical device, which aligns well with the 'robot' and 'exploration' aspects of the query, specifically in an ice shelf environment. The clarity is excellent and there are no watermarks.",
+      "file_name": "arctic-exploration-ice-shelf-scientific-probe.jpg",
+      "caption": "A group of scientists in heavy cold-weather gear are seen deploying a large cylindrical scientific instrument, likely a robotic probe or sensor, through a hole in the thick arctic ice shelf under bright sunlight.",
+      "recommend": true,
+      "error": ""
+    }
+  },
+  {
+    "query": "Robot exploring arctic ice environment",
+    "image_info": {
+      "url": "https://news.cornell.edu/sites/default/files/styles/story_thumbnail_xlarge/public/0302_icefin_hole_0.jpg?itok=zQYetcof",
+      "img_format": "JPEG",
+      "mode": "RGB",
+      "file_size": 104698,
+      "width": 1140,
+      "height": 641,
+      "total_pixels": 730740,
+      "basic_score": 0.9081873489975658,
+      "file_name": "arctic-ice-shelf-borehole-robotic-exploration.jpg"
+    },
+    "llm_score": {
+      "success": true,
+      "relevance_score": 90.0,
+      "clarity_score": 70.0,
+      "watermark_score": 100.0,
+      "overall_score": 85.0,
+      "explanation": "The image perfectly captures the essence of arctic exploration, showing a deep borehole in an ice shelf with cables descending towards a glowing blue light, which represents a robotic probe or sensor. The unique perspective and striking color contrast between the red-tinted ice walls and the deep blue center make it highly relevant and visually compelling, despite some minor graininess.",
+      "file_name": "arctic-ice-shelf-borehole-robotic-exploration.jpg",
+      "caption": "A perspective view looking down a deep borehole in an ice shelf, with pink and yellow cables descending toward a bright blue light at the bottom, indicating the deployment of an exploration robot.",
+      "recommend": true,
+      "error": ""
+    }
+  },
+  {
+    "query": "Robot exploring arctic ice environment",
+    "image_info": {
+      "url": "https://cdn.mos.cms.futurecdn.net/dEn2GvyKCbwsKqDJLjtja4-1200-80.jpg",
+      "img_format": "JPEG",
+      "mode": "RGB",
+      "file_size": 128556,
+      "width": 1200,
+      "height": 714,
+      "total_pixels": 856800,
+      "basic_score": 0.9254780984061629,
+      "file_name": "arctic-exploration-robot-ice-shelf.jpg_00"
+    },
+    "llm_score": {
+      "success": true,
+      "relevance_score": 95.0,
+      "clarity_score": 65.0,
+      "watermark_score": 100.0,
+      "overall_score": 78.0,
+      "explanation": "The image is highly relevant to the search query, showing specialized equipment and a robotic sensor platform used for arctic exploration. The composition is good, though the image resolution is somewhat low and exhibits some compression artifacts.",
+      "file_name": "arctic-exploration-robot-ice-shelf.jpg",
+      "caption": "A red tracked snow vehicle and a wheeled robotic sensor platform with a red flag conducting exploration on a vast, snowy arctic ice shelf under a clear blue sky.",
+      "recommend": true,
+      "error": ""
+    }
+  },
+  {
+    "query": "Underwater ROV robot exploring hydrothermal vents",
+    "image_info": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Expl1196_-_Flickr_-_NOAA_Photo_Library.jpg",
+      "img_format": "JPEG",
+      "mode": "RGB",
+      "file_size": 729648,
+      "width": 1458,
+      "height": 975,
+      "total_pixels": 1421550,
+      "basic_score": 0.9285168886522585,
+      "file_name": "deep-sea-rov-underwater-exploration-robot.jpg"
+    },
+    "llm_score": {
+      "success": true,
+      "relevance_score": 85.0,
+      "clarity_score": 90.0,
+      "watermark_score": 100.0,
+      "overall_score": 88.0,
+      "explanation": "The image is a high-quality, authentic photograph of a deep-sea ROV (Remotely Operated Vehicle) engaged in underwater exploration. It perfectly matches the search query. Regarding the prompt, while it shows the ROV exploring the seafloor with its manipulator arm, there are no visible hydrothermal vents in the frame. The clarity is excellent for a deep-sea environment, and there are no digital watermarks (the logos on the robot are part of the equipment).",
+      "file_name": "deep-sea-rov-underwater-exploration-robot.jpg",
+      "caption": "A yellow scientific ROV (Remotely Operated Vehicle) uses its robotic arm and powerful lights to explore the dark, rocky seafloor during a deep-sea mission.",
+      "recommend": true,
+      "error": ""
+    }
+  },
+  {
+    "query": "Underwater ROV robot exploring hydrothermal vents",
+    "image_info": {
+      "url": "https://news.cnrs.fr/sites/default/files/styles/visuel_principal/public/assets/images/rov_arthur_sur_epave_credit_d_degez_et_v_creuze_drassm-lirmm_2022.jpg",
+      "img_format": "JPEG",
+      "mode": "RGB",
+      "file_size": 111512,
+      "width": 1200,
+      "height": 574,
+      "total_pixels": 688800,
+      "basic_score": 0.8783481465857533,
+      "file_name": "deep-sea-rov-underwater-exploration.jpg"
+    },
+    "llm_score": {
+      "success": true,
+      "relevance_score": 90.0,
+      "clarity_score": 80.0,
+      "watermark_score": 100.0,
+      "overall_score": 85.0,
+      "explanation": "The image perfectly captures a deep-sea ROV in action, which aligns well with the search query. While the structure being explored looks more like a shipwreck or a coral-covered reef than a hydrothermal vent specifically, it still fits the general theme of underwater exploration requested in the prompt. The image is clear, though slightly low in resolution, and free of any watermarks.",
+      "file_name": "deep-sea-rov-underwater-exploration.jpg",
+      "caption": "A remotely operated vehicle (ROV) illuminates a deep-sea structure with its powerful onboard lights while a school of fish swims nearby in the dark blue ocean depths.",
+      "recommend": true,
+      "error": ""
+    }
+  },
+  {
+    "query": "Underwater ROV robot exploring hydrothermal vents",
+    "image_info": {
+      "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2014/02/rov-800.jpg",
+      "img_format": "JPEG",
+      "mode": "RGB",
+      "file_size": 155677,
+      "width": 800,
+      "height": 542,
+      "total_pixels": 433600,
+      "basic_score": 0.8444281586330974,
+      "file_name": "deep-sea-rov-research-vessel-deck.jpg"
+    },
+    "llm_score": {
+      "success": true,
+      "relevance_score": 65.0,
+      "clarity_score": 98.0,
+      "watermark_score": 100.0,
+      "overall_score": 80.0,
+      "explanation": "The image features a high-tech deep-sea ROV (Remotely Operated Vehicle) in great detail, which matches the subject of the search query. However, it is pictured on the deck of a ship rather than being underwater or exploring hydrothermal vents as specified in the prompt. The technical quality, lighting, and clarity of the photograph are exceptional.",
+      "file_name": "deep-sea-rov-research-vessel-deck.jpg",
+      "caption": "A sophisticated remotely operated vehicle (ROV) designed for deep-sea exploration sits on the deck of a research ship, with a crew member and the open ocean in the background.",
+      "recommend": true,
+      "error": ""
+    }
+  },
+  {
+    "query": "Underwater ROV robot exploring hydrothermal vents",
+    "image_info": {
+      "url": "https://www.whoi.edu/wp-content/uploads/2019/01/jason_504993.jpg",
+      "img_format": "JPEG",
+      "mode": "RGB",
+      "file_size": 142837,
+      "width": 1280,
+      "height": 720,
+      "total_pixels": 921600,
+      "basic_score": 0.934087141733032,
+      "file_name": "rov-jason-deep-sea-exploration-robot-deployment.jpg"
+    },
+    "llm_score": {
+      "success": true,
+      "relevance_score": 65.0,
+      "clarity_score": 95.0,
+      "watermark_score": 100.0,
+      "overall_score": 75.0,
+      "explanation": "The image features the ROV Jason, a well-known deep-sea exploration robot, which matches the subject of the search query. However, it does not meet the specific requirement of the prompt to show the robot 'underwater' or 'exploring hydrothermal vents,' as it is pictured above the water surface during deployment or recovery. The image quality and clarity are excellent.",
+      "file_name": "rov-jason-deep-sea-exploration-robot-deployment.jpg",
+      "caption": "The ROV Jason, a remotely operated vehicle from the Woods Hole Oceanographic Institution, is suspended over the ocean surface during a deep-sea exploration mission.",
+      "recommend": true,
+      "error": ""
+    }
+  },
+  {
+    "query": "Desert rover robot sand dunes",
+    "image_info": {
+      "url": "https://i0.wp.com/solarquarter.com/wp-content/uploads/2026/02/image-247.png?fit=1024%2C768&ssl=1",
+      "img_format": "PNG",
+      "mode": "P",
+      "file_size": 470415,
+      "width": 1024,
+      "height": 768,
+      "total_pixels": 786432,
+      "basic_score": 0.9371820147764369,
+      "file_name": "solar-powered-desert-exploration-robot.jpg"
+    },
+    "llm_score": {
+      "success": true,
+      "relevance_score": 90.0,
+      "clarity_score": 95.0,
+      "watermark_score": 100.0,
+      "overall_score": 92.0,
+      "explanation": "The image is a perfect match for a solar-powered desert exploration robot. While the prompt specified 'sand dunes' and the terrain is more rocky, the overall composition and adherence to the 'solar powered' and 'robot' elements are excellent. The image is sharp and professionally rendered.",
+      "file_name": "solar-powered-desert-exploration-robot.jpg",
+      "caption": "A solar-powered exploration robot with mechanical arms tends to a small green plant in a vast, rocky desert landscape under a bright sun.",
+      "recommend": true,
+      "error": ""
+    }
+  },
+  {
+    "query": "Desert rover robot sand dunes",
+    "image_info": {
+      "url": "https://discovery.sndimg.com/content/dam/images/discovery/fullset/2021/8/18/GettyImages-130028567.jpg.rend.hgtvcom.406.609.suffix/1629303759053.jpeg",
+      "img_format": "JPEG",
+      "mode": "RGB",
+      "file_size": 44002,
+      "width": 406,
+      "height": 609,
+      "total_pixels": 247254,
+      "basic_score": 0.7713583020343757,
+      "file_name": "solar-powered-desert-exploration-rover.jpg"
+    },
+    "llm_score": {
+      "success": true,
+      "relevance_score": 90.0,
+      "clarity_score": 95.0,
+      "watermark_score": 100.0,
+      "overall_score": 92.0,
+      "explanation": "The image perfectly depicts a solar-powered exploration robot in a desert environment, matching the search query and prompt very well. Although the terrain is more rocky/gravelly than sandy dunes, it remains highly relevant. The image is clear, well-composed, and free of watermarks.",
+      "file_name": "solar-powered-desert-exploration-rover.jpg",
+      "caption": "A high-tech solar-powered exploration rover equipped with a sensor mast stands on a rocky desert hillside under a clear blue sky.",
+      "recommend": true,
+      "error": ""
+    }
+  },
+  {
+    "query": "Desert rover robot sand dunes",
+    "image_info": {
+      "url": "https://www.azorobotics.com/images/Article_Images/ImageForArticle_134(1).jpg",
+      "img_format": "JPEG",
+      "mode": "RGB",
+      "file_size": 129589,
+      "width": 640,
+      "height": 480,
+      "total_pixels": 307200,
+      "basic_score": 0.8016259738751026,
+      "file_name": "solar-powered-desert-exploration-robot.jpg_8d"
+    },
+    "llm_score": {
+      "success": true,
+      "relevance_score": 95.0,
+      "clarity_score": 85.0,
+      "watermark_score": 100.0,
+      "overall_score": 90.0,
+      "explanation": "The image is a perfect match for the search query, showing a solar-powered exploration robot in a desert environment. While the terrain is more rocky than 'sand dunes', it fits the general desert exploration theme perfectly. The image is clear and lacks any intrusive watermarks.",
+      "file_name": "solar-powered-desert-exploration-robot.jpg",
+      "caption": "A four-wheeled solar-powered exploration rover, featuring a large solar panel array and a tall sensor mast, sits on a barren, rocky desert landscape under a clear blue sky.",
+      "recommend": true,
+      "error": ""
+    }
+  },
+  {
+    "query": "Desert rover robot sand dunes",
+    "image_info": {
+      "url": "https://www.yankodesign.com/images/design_news/2021/12/tiny-autonomous-solar-powered-robot-roams-around-on-deserts-planting-seeds-to-cultivate-greenery/aseedbot_2.jpg",
+      "img_format": "JPEG",
+      "mode": "RGB",
+      "file_size": 349618,
+      "width": 1440,
+      "height": 960,
+      "total_pixels": 1382400,
+      "basic_score": 0.9216171660447137,
+      "file_name": "desert-rover-exploration-robot-sand.jpg"
+    },
+    "llm_score": {
+      "success": true,
+      "relevance_score": 75.0,
+      "clarity_score": 92.0,
+      "watermark_score": 100.0,
+      "overall_score": 85.0,
+      "explanation": "The image is a high-quality depiction of a robot in a desert environment, perfectly matching the 'rover' and 'sand dunes' aspects of the prompt. While it lacks visible solar panels mentioned in the search query, its professional composition and clarity make it a strong visual for general desert robotics.",
+      "file_name": "desert-rover-exploration-robot-sand.jpg",
+      "caption": "A small white exploration robot equipped with ultrasonic sensors navigating across a sandy desert dune.",
+      "recommend": true,
+      "error": ""
+    }
+  }
+]

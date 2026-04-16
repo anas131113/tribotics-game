@@ -1,0 +1,2630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROBOT COMMAND CENTER</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00D4FF;
+            --primary-dark: #0099CC;
+            --secondary: #FF6B35;
+            --accent: #00FF88;
+            --bg-dark: #0A0E14;
+            --surface: rgba(21, 27, 36, 0.9);
+            --surface-light: rgba(30, 39, 50, 0.85);
+            --text-primary: #FFFFFF;
+            --text-secondary: #8B9CAF;
+            --error: #FF4757;
+            --warning: #FFD93D;
+            --border-radius: 16px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="light"] {
+            --bg-dark: #F0F4F8;
+            --surface: rgba(255, 255, 255, 0.95);
+            --surface-light: rgba(255, 255, 255, 0.9);
+            --text-primary: #1a1a1a;
+            --text-secondary: #5a6a7a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: background 0.5s, color 0.5s;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 80px;
+            z-index: 1000;
+            background: var(--surface);
+            border: 1px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(180deg) scale(1.1);
+            background: var(--primary);
+        }
+
+        /* Sound Toggle */
+        .sound-toggle {
+            position: fixed;
+            top: 20px;
+            right: 140px;
+            z-index: 1000;
+            background: var(--surface);
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .sound-toggle:hover {
+            transform: scale(1.1);
+            background: var(--accent);
+        }
+
+        .sound-toggle.muted {
+            border-color: var(--text-secondary);
+            opacity: 0.7;
+        }
+
+        /* Volume Slider */
+        .volume-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--surface);
+            padding: 10px 15px;
+            border-radius: 25px;
+            border: 1px solid var(--accent);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .volume-control .vol-icon {
+            font-size: 18px;
+        }
+
+        .volume-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100px;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--text-secondary);
+            outline: none;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+
+        .volume-slider:hover {
+            opacity: 1;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+        }
+
+        .volume-slider::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            border: none;
+        }
+
+        /* Video Background */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .video-background video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            filter: brightness(0.9) saturate(1.1);
+        }
+
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg,
+                rgba(10, 14, 20, 0.45) 0%,
+                rgba(10, 14, 20, 0.3) 50%,
+                rgba(10, 14, 20, 0.4) 100%);
+            pointer-events: none;
+        }
+
+        [data-theme="light"] .video-overlay {
+            background: linear-gradient(135deg,
+                rgba(255, 255, 255, 0.3) 0%,
+                rgba(255, 255, 255, 0.2) 50%,
+                rgba(255, 255, 255, 0.25) 100%);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 60px 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(0, 212, 255, 0.15);
+            border: 1px solid rgba(0, 212, 255, 0.4);
+            border-radius: 30px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .header-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 5px var(--accent); }
+            50% { box-shadow: 0 0 20px var(--accent), 0 0 30px var(--accent); }
+        }
+
+        .header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--primary) 50%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            letter-spacing: 3px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Tutorial Overlay */
+        .tutorial-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .tutorial-overlay.active {
+            display: flex;
+        }
+
+        .tutorial-card {
+            background: var(--surface);
+            border: 2px solid var(--primary);
+            border-radius: 24px;
+            max-width: 500px;
+            width: 90%;
+            padding: 40px;
+            text-align: center;
+            animation: tutorialPop 0.5s ease-out;
+        }
+
+        @keyframes tutorialPop {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .tutorial-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: tutorialBounce 1s ease-in-out infinite;
+        }
+
+        @keyframes tutorialBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .tutorial-card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .tutorial-card p {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .tutorial-steps {
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .tutorial-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            margin-bottom: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+        }
+
+        .tutorial-step-num {
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--bg-dark);
+        }
+
+        .tutorial-btn {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border: none;
+            color: var(--bg-dark);
+            padding: 16px 40px;
+            border-radius: 12px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tutorial-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+
+        /* Phase System */
+        .phase {
+            display: none;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .phase.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mission Grid */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .mission-card {
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            backdrop-filter: blur(20px);
+        }
+
+        .mission-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+            z-index: 1;
+        }
+
+        .mission-card-image {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .mission-card:hover .mission-card-image {
+            transform: scale(1.1);
+        }
+
+        .mission-card[data-mission="volcano"] .mission-card-image {
+            background: linear-gradient(180deg, #ff6b35 0%, #c0392b 50%, #2c3e50 100%);
+        }
+
+        .mission-card[data-mission="volcano"] .mission-card-image::after,
+        .mission-card[data-mission="space"] .mission-card-image::after,
+        .mission-card[data-mission="ocean"] .mission-card-image::after,
+        .mission-card[data-mission="arctic"] .mission-card-image::after,
+        .mission-card[data-mission="desert"] .mission-card-image::after,
+        .mission-card[data-mission="jungle"] .mission-card-image::after {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 70px;
+        }
+
+        .mission-card[data-mission="volcano"] .mission-card-image::after { content: '🌋'; }
+        .mission-card[data-mission="space"] .mission-card-image::after { content: '🚀'; }
+        .mission-card[data-mission="ocean"] .mission-card-image::after { content: '🌊'; }
+        .mission-card[data-mission="arctic"] .mission-card-image::after { content: '❄️'; }
+        .mission-card[data-mission="desert"] .mission-card-image::after { content: '🏜️'; }
+        .mission-card[data-mission="jungle"] .mission-card-image::after { content: '🌿'; }
+
+        .mission-difficulty {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 3;
+        }
+
+        .mission-difficulty.hard { background: rgba(255, 107, 53, 0.9); color: white; }
+        .mission-difficulty.medium { background: rgba(255, 217, 61, 0.9); color: #1a1a1a; }
+        .mission-difficulty.easy { background: rgba(0, 255, 136, 0.9); color: #1a1a1a; }
+
+        .mission-card-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+        }
+
+        .mission-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .mission-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .mission-meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .mission-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            background: rgba(0, 212, 255, 0.15);
+            border-radius: 15px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--primary);
+        }
+
+        .mission-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 212, 255, 0.2), 0 0 40px rgba(0, 212, 255, 0.1);
+        }
+
+        /* Selection Interface */
+        .selection-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .selection-header h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .mission-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 20px;
+            background: var(--surface);
+            border-radius: 25px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            margin-top: 16px;
+        }
+
+        .mission-indicator-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .mission-indicator-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            color: var(--primary);
+        }
+
+        /* Robot Preview Panel */
+        .robot-preview-panel {
+            background: var(--surface);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            backdrop-filter: blur(20px);
+        }
+
+        .robot-preview-visual {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 255, 136, 0.1));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            animation: robotPreviewFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes robotPreviewFloat {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        .robot-preview-info {
+            flex: 1;
+        }
+
+        .robot-preview-info h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .robot-components-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .component-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 12px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+        }
+
+        .component-badge.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .progress-segment {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .progress-dot {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 3px solid var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: var(--transition);
+            opacity: 0.5;
+        }
+
+        .progress-dot.complete {
+            background: var(--accent);
+            border-color: var(--accent);
+            opacity: 1;
+            animation: dotPop 0.5s ease-out;
+        }
+
+        @keyframes dotPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        .progress-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .category-tab {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 20px;
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        .category-tab:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .category-tab.active {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--bg-dark);
+            border-color: transparent;
+        }
+
+        .category-counter {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+
+        /* Component Cards */
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .component-card {
+            background: var(--surface);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .component-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .component-card.selected {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 212, 255, 0.05));
+            animation: cardSelect 0.4s ease-out;
+        }
+
+        @keyframes cardSelect {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .component-card.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .component-icon {
+            font-size: 36px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 255, 136, 0.1));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .component-info {
+            flex: 1;
+        }
+
+        .component-info h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+        }
+
+        .component-info p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+        }
+
+        .tooltip::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            background: var(--primary);
+            color: var(--bg-dark);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            font-family: 'JetBrains Mono', monospace;
+            z-index: 100;
+        }
+
+        .tooltip:hover::after {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-5px);
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--bg-dark);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text-primary);
+            border: 1px solid var(--text-secondary);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* AI Section */
+        .ai-section {
+            background: linear-gradient(135deg, rgba(21, 27, 36, 0.8), rgba(30, 39, 50, 0.8));
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            border-radius: var(--border-radius);
+            padding: 50px 30px;
+            margin-top: 50px;
+            backdrop-filter: blur(20px);
+        }
+
+        .ai-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .ai-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(0, 255, 136, 0.15);
+            border: 1px solid rgba(0, 255, 136, 0.4);
+            border-radius: 30px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .ai-header h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .ai-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .ai-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .ai-card {
+            background: rgba(21, 27, 36, 0.8);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            border-radius: 20px;
+            padding: 28px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+
+        .ai-card:hover {
+            border-color: rgba(0, 255, 136, 0.5);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .ai-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .ai-card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .ai-card h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .ai-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Results Section */
+        .results-container {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .score-display {
+            margin-bottom: 40px;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 4px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 0 60px rgba(0, 212, 255, 0.3);
+            animation: score-pulse 2s infinite;
+        }
+
+        @keyframes score-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .score-circle.high-score {
+            border-color: var(--accent);
+            box-shadow: 0 0 80px rgba(0, 255, 136, 0.4);
+        }
+
+        .score-circle.medium-score {
+            border-color: var(--warning);
+            box-shadow: 0 0 80px rgba(255, 217, 61, 0.4);
+        }
+
+        .score-circle.low-score {
+            border-color: var(--error);
+            box-shadow: 0 0 80px rgba(255, 71, 87, 0.4);
+        }
+
+        .score-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 8px;
+        }
+
+        .feedback-card {
+            background: var(--surface);
+            border-radius: var(--border-radius);
+            padding: 32px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+        }
+
+        .feedback-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .feedback-card.high h3 { color: var(--accent); }
+        .feedback-card.medium h3 { color: var(--warning); }
+        .feedback-card.low h3 { color: var(--error); }
+
+        .feedback-card p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* Robot Showcase */
+        .robot-showcase {
+            margin: 30px 0;
+        }
+
+        .robot-image-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--surface-light), var(--surface));
+            padding: 40px;
+        }
+
+        .robot-emoji {
+            font-size: 120px;
+            text-align: center;
+            animation: robot-float 3s ease-in-out infinite;
+        }
+
+        @keyframes robot-float {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-20px) rotate(3deg); }
+        }
+
+        .robot-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            padding: 8px 16px;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 25px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--primary);
+        }
+
+        .robot-caption {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            padding: 14px 20px;
+            background: var(--surface);
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        /* Breakdown */
+        .breakdown-card {
+            background: var(--surface);
+            border-radius: var(--border-radius);
+            padding: 28px;
+            margin-bottom: 30px;
+            text-align: left;
+            backdrop-filter: blur(20px);
+        }
+
+        .breakdown-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .breakdown-item:last-child { border-bottom: none; }
+
+        .breakdown-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .breakdown-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .breakdown-icon.correct { background: rgba(0, 255, 136, 0.2); }
+        .breakdown-icon.incorrect { background: rgba(255, 71, 87, 0.2); }
+
+        .breakdown-category {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .breakdown-component {
+            font-weight: 600;
+        }
+
+        .breakdown-points {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .breakdown-points.correct { color: var(--accent); }
+        .breakdown-points.incorrect { color: var(--error); }
+
+        /* Confetti */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3000;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            animation: confetti-fall 3s ease-out forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Share Section */
+        .share-section {
+            margin: 30px 0;
+        }
+
+        .share-btn {
+            background: linear-gradient(135deg, #1DA1F2, #0d8ecf);
+            border: none;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(29, 161, 242, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { padding: 40px 16px; }
+            .header h1 { font-size: 2rem; }
+            .mission-grid { grid-template-columns: 1fr; }
+            .robot-preview-panel { flex-direction: column; text-align: center; }
+            .score-circle { width: 160px; height: 160px; }
+            .score-value { font-size: 2.5rem; }
+            .btn { padding: 12px 20px; font-size: 0.85rem; }
+            .robot-emoji { font-size: 80px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+        🌙
+    </button>
+
+    <!-- Sound Toggle -->
+    <button class="sound-toggle" id="sound-toggle" onclick="toggleSound()" title="Toggle Sound">
+        🔊
+    </button>
+
+    <!-- Volume Control -->
+    <div class="volume-control">
+        <span class="vol-icon">🔈</span>
+        <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="50" oninput="setVolume(this.value)">
+        <span class="vol-icon">🔊</span>
+    </div>
+
+    <!-- Tutorial Overlay -->
+    <div class="tutorial-overlay" id="tutorial-overlay">
+        <div class="tutorial-card">
+            <div class="tutorial-icon" id="tutorial-icon">🤖</div>
+            <h2 id="tutorial-title">Welcome, Commander!</h2>
+            <p id="tutorial-text">Design robots for extreme environments</p>
+            <div class="tutorial-steps" id="tutorial-steps"></div>
+            <button class="tutorial-btn" onclick="nextTutorialStep()" id="tutorial-btn">Let's Go!</button>
+        </div>
+    </div>
+
+    <!-- Confetti Container -->
+    <div class="confetti-container" id="confetti-container"></div>
+
+    <!-- Video Background -->
+    <div class="video-background" id="video-bg">
+        <video id="bg-video" autoplay muted loop playsinline>
+            <source src="https://cdn.pixabay.com/video/2020/08/30/48596-454825141_large.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="video-overlay"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-badge">Mission Control Active</div>
+            <h1>ROBOT COMMAND CENTER</h1>
+            <p>Design and deploy autonomous robots for humanity's most extreme environments. Make critical engineering decisions backed by real-world robotics science.</p>
+        </header>
+
+        <!-- Phase 1: Mission Selection -->
+        <section id="phase-missions" class="phase active">
+            <div class="section-title">
+                <h2>Select Your Mission</h2>
+                <p>Choose an extreme environment for your robot deployment</p>
+            </div>
+
+            <div class="mission-grid" id="mission-grid">
+                <!-- Missions will be rendered by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Phase 2: Component Selection -->
+        <section id="phase-selection" class="phase">
+            <div class="selection-header">
+                <h2>Configure Your Robot</h2>
+                <p>Select components optimized for your mission environment</p>
+                <div class="mission-indicator">
+                    <div class="mission-indicator-icon" id="mission-icon">🤖</div>
+                    <div class="mission-indicator-name" id="current-mission-name">Mission</div>
+                </div>
+            </div>
+
+            <!-- Robot Preview Panel -->
+            <div class="robot-preview-panel">
+                <div class="robot-preview-visual" id="robot-preview-visual">🤖</div>
+                <div class="robot-preview-info">
+                    <h4>Your Robot Configuration</h4>
+                    <div class="robot-components-preview" id="robot-components-preview">
+                        <span class="component-badge" id="badge-s1">Sensor 1: —</span>
+                        <span class="component-badge" id="badge-s2">Sensor 2: —</span>
+                        <span class="component-badge" id="badge-loc">Move: —</span>
+                        <span class="component-badge" id="badge-pow">Power: —</span>
+                        <span class="component-badge" id="badge-arm">Armor: —</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-segment">
+                    <div class="progress-dot" id="dot-s1">👁️</div>
+                    <span class="progress-label">Sensor 1</span>
+                </div>
+                <div class="progress-segment">
+                    <div class="progress-dot" id="dot-s2">👁️</div>
+                    <span class="progress-label">Sensor 2</span>
+                </div>
+                <div class="progress-segment">
+                    <div class="progress-dot" id="dot-loc">🦶</div>
+                    <span class="progress-label">Move</span>
+                </div>
+                <div class="progress-segment">
+                    <div class="progress-dot" id="dot-pow">⚡</div>
+                    <span class="progress-label">Power</span>
+                </div>
+                <div class="progress-segment">
+                    <div class="progress-dot" id="dot-arm">🛡️</div>
+                    <span class="progress-label">Armor</span>
+                </div>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="category-tabs">
+                <button class="category-tab active" onclick="showCategory('sensors')">
+                    👁️ <span>Sensors</span>
+                    <span class="category-counter" id="sensor-counter">0/2</span>
+                </button>
+                <button class="category-tab" onclick="showCategory('locomotion')">
+                    🦶 <span>Locomotion</span>
+                    <span class="category-counter" id="locomotion-counter">0/1</span>
+                </button>
+                <button class="category-tab" onclick="showCategory('power')">
+                    ⚡ <span>Power</span>
+                    <span class="category-counter" id="power-counter">0/1</span>
+                </button>
+                <button class="category-tab" onclick="showCategory('armor')">
+                    🛡️ <span>Armor</span>
+                    <span class="category-counter" id="armor-counter">0/1</span>
+                </button>
+            </div>
+
+            <!-- Component Categories -->
+            <div id="category-sensors" class="category-panel">
+                <div class="component-grid" id="sensors-grid"></div>
+            </div>
+
+            <div id="category-locomotion" class="category-panel" style="display: none;">
+                <div class="component-grid" id="locomotion-grid"></div>
+            </div>
+
+            <div id="category-power" class="category-panel" style="display: none;">
+                <div class="component-grid" id="power-grid"></div>
+            </div>
+
+            <div id="category-armor" class="category-panel" style="display: none;">
+                <div class="component-grid" id="armor-grid"></div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="goToMissions()">← Back</button>
+                <button class="btn btn-primary" id="submit-btn" onclick="submitDesign()" disabled>
+                    Deploy Robot 🚀
+                </button>
+            </div>
+
+            <!-- AI Section -->
+            <div class="ai-section">
+                <div class="ai-header">
+                    <div class="ai-badge">AI Integration</div>
+                    <h2>Intelligence in Extreme Environments</h2>
+                    <p>Discover how artificial intelligence and machine learning enable autonomous robots to operate in conditions too dangerous for humans</p>
+                </div>
+
+                <div class="ai-grid">
+                    <div class="ai-card">
+                        <div class="ai-card-icon">🧠</div>
+                        <h4>Autonomous Navigation</h4>
+                        <p>AI-powered path planning allows robots to navigate complex terrain independently.</p>
+                    </div>
+
+                    <div class="ai-card">
+                        <div class="ai-card-icon">👁️</div>
+                        <h4>Computer Vision</h4>
+                        <p>Deep learning models identify terrain features, geological samples, and potential hazards.</p>
+                    </div>
+
+                    <div class="ai-card">
+                        <div class="ai-card-icon">🔄</div>
+                        <h4>Sensor Fusion</h4>
+                        <p>AI algorithms combine data from multiple sensors to create comprehensive environmental models.</p>
+                    </div>
+
+                    <div class="ai-card">
+                        <div class="ai-card-icon">⚙️</div>
+                        <h4>Predictive Maintenance</h4>
+                        <p>Machine learning predicts component failures before they happen to extend mission duration.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 3: Results -->
+        <section id="phase-results" class="phase">
+            <div class="results-container">
+                <h2 style="font-family: 'Orbitron', sans-serif; font-size: 2rem; margin-bottom: 30px;">Mission Complete!</h2>
+
+                <div class="score-display">
+                    <div class="score-circle" id="score-circle">
+                        <span class="score-value" id="score-value">0%</span>
+                        <span class="score-label">Mission Score</span>
+                    </div>
+                </div>
+
+                <div class="feedback-card" id="feedback-card">
+                    <h3 id="feedback-title">Analyzing Design...</h3>
+                    <p id="feedback-text">Please wait while we evaluate your robot configuration.</p>
+                </div>
+
+                <div class="robot-showcase">
+                    <div class="robot-image-wrapper">
+                        <div class="robot-emoji" id="robot-emoji">🤖</div>
+                        <span class="robot-badge" id="robot-badge">REFERENCE ROBOT</span>
+                    </div>
+                    <p class="robot-caption" id="robot-caption"></p>
+                </div>
+
+                <div class="breakdown-card">
+                    <h3>Component Analysis</h3>
+                    <div id="breakdown-list"></div>
+                </div>
+
+                <!-- Share Section -->
+                <div class="share-section">
+                    <button class="share-btn" onclick="shareScore()">
+                        📤 Share Your Score
+                    </button>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" onclick="goToSelection()">🔄 Try Again</button>
+                    <button class="btn btn-primary" onclick="goToMissions()">New Mission 🚀</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Mission Data with 6 missions
+        const missions = {
+            volcano: {
+                name: "Volcanic Research",
+                emoji: "🌋",
+                video: "https://cdn.pixabay.com/video/2020/08/30/48596-454825141_large.mp4",
+                robotEmoji: "🔥🤖",
+                difficulty: "hard",
+                correct: { sensors: ["thermal", "lidar"], locomotion: "tracks", power: "rtg", armor: "titanium" }
+            },
+            space: {
+                name: "Deep Space Station",
+                emoji: "🚀",
+                video: "https://cdn.pixabay.com/video/2023/04/25/160402-821086414_large.mp4",
+                robotEmoji: "🛸🤖",
+                difficulty: "hard",
+                correct: { sensors: ["lidar", "imu"], locomotion: "thrusters", power: "solar", armor: "carbon" }
+            },
+            ocean: {
+                name: "Ocean Abyss",
+                emoji: "🌊",
+                video: "https://cdn.pixabay.com/video/2020/04/30/37712-414754673_large.mp4",
+                robotEmoji: "🤖🌊",
+                difficulty: "hard",
+                correct: { sensors: ["sonar", "thermal"], locomotion: "thrusters", power: "rtg", armor: "rcc" }
+            },
+            arctic: {
+                name: "Arctic Research",
+                emoji: "❄️",
+                video: "https://cdn.pixabay.com/video/2020/03/03/33193-396036986_large.mp4",
+                robotEmoji: "🤖❄️",
+                difficulty: "medium",
+                correct: { sensors: ["thermal", "lidar"], locomotion: "tracks", power: "battery", armor: "titanium" }
+            },
+            desert: {
+                name: "Desert Expedition",
+                emoji: "🏜️",
+                video: "https://cdn.pixabay.com/video/2021/10/22/92837-638016606_large.mp4",
+                robotEmoji: "🏜️🤖",
+                difficulty: "medium",
+                correct: { sensors: ["lidar", "thermal"], locomotion: "wheels", power: "solar", armor: "carbon" }
+            },
+            jungle: {
+                name: "Amazon Rainforest",
+                emoji: "🌿",
+                video: "https://cdn.pixabay.com/video/2023/01/26/148042-793525159_large.mp4",
+                robotEmoji: "🦎🤖",
+                difficulty: "medium",
+                correct: { sensors: ["thermal", "lidar"], locomotion: "legs", power: "battery", armor: "carbon" }
+            }
+        };
+
+        // Mission descriptions
+        const missionDescriptions = {
+            volcano: "Explore active volcanic regions to study magma formations and predict eruptions.",
+            space: "Maintain and repair orbital stations in zero-gravity microgravity operations.",
+            ocean: "Explore the deepest parts of the ocean where sunlight never reaches.",
+            arctic: "Research polar ice sheets and study climate change in extreme cold.",
+            desert: "Map unexplored desert territories and study extreme heat adaptation.",
+            jungle: "Map unexplored jungle territories and study biodiversity in dense forests."
+        };
+
+        // Components Data with tooltips
+        const components = {
+            sensors: [
+                { id: "sonar", name: "Sonar", desc: "Sound navigation for underwater detection", emoji: "📡", tooltip: "Perfect for underwater mapping" },
+                { id: "lidar", name: "LiDAR", desc: "Laser 3D terrain mapping and obstacle detection", emoji: "📡", tooltip: "Maps terrain in any conditions" },
+                { id: "thermal", name: "Thermal Camera", desc: "Infrared imaging for heat signatures", emoji: "🌡️", tooltip: "Detects heat sources and wildlife" },
+                { id: "imu", name: "IMU", desc: "Inertial measurement for orientation control", emoji: "🎯", tooltip: "Essential for zero-G navigation" },
+                { id: "ultrasonic", name: "Ultrasonic", desc: "Proximity sensors for collision avoidance", emoji: "🔊", tooltip: "Short-range obstacle detection" }
+            ],
+            locomotion: [
+                { id: "wheels", name: "Wheel System", desc: "Efficient for flat, rocky terrain", emoji: "⚙️", tooltip: "Best for smooth desert terrain" },
+                { id: "tracks", name: "Track System", desc: "Maximum traction on rough surfaces", emoji: "🛞", tooltip: "Handles volcanic ash & snow" },
+                { id: "thrusters", name: "Thruster Array", desc: "Precision propulsion for underwater or zero-G", emoji: "🚀", tooltip: "Zero-G & underwater movement" },
+                { id: "legs", name: "Leg Mechanism", desc: "Adaptive locomotion for jungle terrain", emoji: "🦵", tooltip: "Navigates uneven terrain" }
+            ],
+            power: [
+                { id: "battery", name: "Li-ion Battery", desc: "High-capacity energy storage", emoji: "🔋", tooltip: "Lightweight for jungle/arctic" },
+                { id: "rtg", name: "Nuclear RTG", desc: "Radioisotope generator for remote power", emoji: "☢️", tooltip: "Works where sun can't reach" },
+                { id: "solar", name: "Solar Panels", desc: "Photovoltaic arrays for sustained power", emoji: "☀️", tooltip: "Unlimited power in space/desert" },
+                { id: "tethered", name: "Tethered Cable", desc: "Direct power from surface station", emoji: "🔌", tooltip: "Limited but unlimited power" }
+            ],
+            armor: [
+                { id: "titanium", name: "Titanium Alloy", desc: "Extreme heat and impact resistant", emoji: "🛡️", tooltip: "Withstands extreme conditions" },
+                { id: "carbon", name: "Carbon Fiber", desc: "Lightweight flexible protection", emoji: "🧪", tooltip: "Adapts to varied environments" },
+                { id: "rcc", name: "RCC Composite", desc: "Reinforced carbon-carbon for pressure", emoji: "⚫", tooltip: "Handles crushing pressure" }
+            ]
+        };
+
+        // Weight distribution
+        const weights = { sensor1: 20, sensor2: 15, locomotion: 25, power: 25, armor: 15 };
+
+        // State
+        let currentMission = null;
+        let selectedComponents = { sensors: [], locomotion: null, power: null, armor: null };
+        let currentCategory = 'sensors';
+        let tutorialStep = 0;
+        let isDarkTheme = true;
+        let isMuted = false;
+        let audioFiles = {};
+        let masterVolume = 0.8;
+        let currentAmbient = null;
+        let ambientLoop = null;
+
+        // Audio file paths
+        const audioPaths = {
+            click: 'click.mp3',
+            select: 'select.mp3',
+            cheer: 'cheer.mp3',
+            woaah: 'woaah.mp3',
+            space: 'space_ambient.mp3',
+            volcano: 'volcano_ambient.mp3',
+            ocean: 'ocean_ambient.mp3',
+            arctic: 'arctic_ambient.mp3',
+            desert: 'desert_ambient.mp3',
+            jungle: 'jungle_ambient.mp3'
+        };
+
+        // Initialize all audio files
+        function initAudio() {
+            Object.keys(audioPaths).forEach(key => {
+                audioFiles[key] = new Audio(audioPaths[key]);
+                audioFiles[key].volume = masterVolume;
+            });
+        }
+
+        // Set volume function
+        function setVolume(value) {
+            masterVolume = value / 100;
+            Object.values(audioFiles).forEach(audio => {
+                audio.volume = masterVolume;
+            });
+        }
+
+        // Play click sound
+        function playClickSound() {
+            if (isMuted || !audioFiles.click) return;
+            audioFiles.click.currentTime = 0;
+            audioFiles.click.play().catch(() => {});
+        }
+
+        // Play select sound
+        function playSelectSound() {
+            if (isMuted || !audioFiles.select) return;
+            audioFiles.select.currentTime = 0;
+            audioFiles.select.play().catch(() => {});
+        }
+
+        // Play success cheer
+        function playSuccessSound() {
+            if (isMuted || !audioFiles.cheer) return;
+            audioFiles.cheer.currentTime = 0;
+            audioFiles.cheer.play().catch(() => {});
+        }
+
+        // Play fail woaah
+        function playFailSound() {
+            if (isMuted || !audioFiles.woaah) return;
+            audioFiles.woaah.currentTime = 0;
+            audioFiles.woaah.play().catch(() => {});
+        }
+
+        // Play score reveal sound
+        function playScoreSound(score) {
+            if (isMuted) return;
+            if (score >= 80) {
+                playSuccessSound();
+            } else {
+                playFailSound();
+            }
+        }
+
+        // Play ambient music for mission
+        function playAmbientSound(missionId) {
+            if (isMuted) return;
+
+            // Stop current ambient
+            stopAmbient();
+
+            const missionAmbient = {
+                volcano: 'volcano',
+                space: 'space',
+                ocean: 'ocean',
+                arctic: 'arctic',
+                desert: 'desert',
+                jungle: 'jungle'
+            };
+
+            const ambientKey = missionAmbient[missionId] || 'space';
+            const ambientAudio = audioFiles[ambientKey];
+
+            if (ambientAudio) {
+                ambientAudio.loop = true;
+                ambientAudio.currentTime = 0;
+                ambientAudio.play().catch(() => {});
+                currentAmbient = ambientKey;
+            }
+        }
+
+        // Stop ambient music
+        function stopAmbient() {
+            Object.keys(audioPaths).forEach(key => {
+                if (audioFiles[key] && audioFiles[key] !== audioFiles.click && audioFiles[key] !== audioFiles.select && audioFiles[key] !== audioFiles.cheer && audioFiles[key] !== audioFiles.woaah) {
+                    audioFiles[key].pause();
+                    audioFiles[key].currentTime = 0;
+                }
+            });
+            currentAmbient = null;
+        }
+
+        // Toggle sound
+        function toggleSound() {
+            isMuted = !isMuted;
+            const soundToggle = document.getElementById('sound-toggle');
+
+            if (isMuted) {
+                soundToggle.textContent = '🔇';
+                soundToggle.classList.add('muted');
+                stopAmbient();
+            } else {
+                soundToggle.textContent = '🔊';
+                soundToggle.classList.remove('muted');
+                if (currentMission) {
+                    playAmbientSound(currentMission);
+                }
+            }
+        }
+
+        // Tutorial steps
+        const tutorialSteps = [
+            { icon: "🎯", title: "Choose Your Mission", text: "Select an extreme environment for your robot deployment", steps: ["Pick a mission from the grid", "Each mission has unique challenges", "Watch the difficulty indicator"] },
+            { icon: "🔧", title: "Build Your Robot", text: "Configure your robot with 5 components", steps: ["Select 2 sensors (checkboxes)", "Pick 1 locomotion system", "Choose 1 power source", "Select 1 armor type"] },
+            { icon: "🚀", title: "Deploy & Score", text: "Deploy your robot and see how well it performs", steps: ["Get scored on component accuracy", "Learn why each component works", "Try to achieve 100%"] }
+        ];
+
+        // Initialize
+        function init() {
+            initAudio();
+            renderMissions();
+            renderComponents();
+            checkTutorial();
+        }
+
+        // Check if first time user
+        function checkTutorial() {
+            const hasSeenTutorial = localStorage.getItem('robotTutorialSeen');
+            if (!hasSeenTutorial) {
+                showTutorial();
+            }
+        }
+
+        // Show tutorial
+        function showTutorial() {
+            document.getElementById('tutorial-overlay').classList.add('active');
+            updateTutorialContent();
+        }
+
+        // Update tutorial content
+        function updateTutorialContent() {
+            const step = tutorialSteps[tutorialStep];
+            document.getElementById('tutorial-icon').textContent = step.icon;
+            document.getElementById('tutorial-title').textContent = step.title;
+            document.getElementById('tutorial-text').textContent = step.text;
+
+            const stepsHtml = step.steps.map((s, i) => `
+                <div class="tutorial-step">
+                    <div class="tutorial-step-num">${i + 1}</div>
+                    <span>${s}</span>
+                </div>
+            `).join('');
+            document.getElementById('tutorial-steps').innerHTML = stepsHtml;
+
+            document.getElementById('tutorial-btn').textContent = tutorialStep === tutorialSteps.length - 1 ? "Start Mission!" : "Next →";
+        }
+
+        // Next tutorial step
+        function nextTutorialStep() {
+            if (tutorialStep < tutorialSteps.length - 1) {
+                tutorialStep++;
+                updateTutorialContent();
+            } else {
+                closeTutorial();
+            }
+        }
+
+        // Close tutorial
+        function closeTutorial() {
+            document.getElementById('tutorial-overlay').classList.remove('active');
+            localStorage.setItem('robotTutorialSeen', 'true');
+        }
+
+        // Render missions
+        function renderMissions() {
+            const grid = document.getElementById('mission-grid');
+            const difficultyLabels = { hard: { text: "Expert", emoji: "🔥" }, medium: { text: "Advanced", emoji: "⚡" }, easy: { text: "Beginner", emoji: "🌱" } };
+
+            grid.innerHTML = Object.entries(missions).map(([id, m]) => `
+                <div class="mission-card" data-mission="${id}" onclick="selectMission('${id}')">
+                    <div class="mission-card-image"></div>
+                    <div class="mission-difficulty ${m.difficulty}">${difficultyLabels[m.difficulty].emoji} ${difficultyLabels[m.difficulty].text}</div>
+                    <div class="mission-card-content">
+                        <h3>${m.name}</h3>
+                        <p>${missionDescriptions[id]}</p>
+                        <div class="mission-meta">
+                            <span class="mission-tag">🤖 Robot</span>
+                            <span class="mission-tag">${m.emoji}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render components
+        function renderComponents() {
+            ['sensors', 'locomotion', 'power', 'armor'].forEach(cat => {
+                const grid = document.getElementById(`${cat}-grid`);
+                grid.innerHTML = components[cat].map(comp => `
+                    <div class="component-card tooltip" data-category="${cat}" data-id="${comp.id}" data-tooltip="${comp.tooltip}" onclick="selectComponent('${cat}', '${comp.id}')">
+                        <div class="component-icon">${comp.emoji}</div>
+                        <div class="component-info">
+                            <h4>${comp.name}</h4>
+                            <p>${comp.desc}</p>
+                        </div>
+                        <div class="check-indicator" style="font-size: 24px; color: var(--accent); display: none;">✓</div>
+                    </div>
+                `).join('');
+            });
+        }
+
+        // Select mission
+        function selectMission(missionId) {
+            playClickSound();
+            currentMission = missionId;
+            const mission = missions[missionId];
+
+            const bgVideo = document.getElementById('bg-video');
+            bgVideo.src = mission.video;
+
+            document.getElementById('current-mission-name').textContent = mission.name;
+            document.getElementById('mission-icon').textContent = mission.emoji;
+            document.getElementById('robot-preview-visual').textContent = mission.robotEmoji;
+
+            document.getElementById('phase-missions').classList.remove('active');
+            document.getElementById('phase-selection').classList.add('active');
+
+            // Play mission-specific ambient sound
+            setTimeout(() => playAmbientSound(missionId), 100);
+
+            resetSelections();
+        }
+
+        // Reset selections
+        function resetSelections() {
+            selectedComponents = { sensors: [], locomotion: null, power: null, armor: null };
+            document.querySelectorAll('.component-card').forEach(card => {
+                card.classList.remove('selected', 'disabled');
+                card.querySelector('.check-indicator').style.display = 'none';
+            });
+            updateUI();
+            updateRobotPreview();
+        }
+
+        // Show category
+        function showCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.category-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.closest('.category-tab').classList.add('active');
+            document.querySelectorAll('.category-panel').forEach(panel => panel.style.display = 'none');
+            document.getElementById(`category-${category}`).style.display = 'block';
+        }
+
+        // Select component
+        function selectComponent(category, id) {
+            const card = document.querySelector(`.component-card[data-category="${category}"][data-id="${id}"]`);
+            if (card.classList.contains('disabled')) return;
+
+            if (category === 'sensors') {
+                const index = selectedComponents.sensors.indexOf(id);
+                if (index > -1) {
+                    selectedComponents.sensors.splice(index, 1);
+                    card.classList.remove('selected');
+                    card.querySelector('.check-indicator').style.display = 'none';
+                    playClickSound();
+                } else if (selectedComponents.sensors.length < 2) {
+                    selectedComponents.sensors.push(id);
+                    card.classList.add('selected');
+                    card.querySelector('.check-indicator').style.display = 'block';
+                    playSelectSound();
+                }
+            } else {
+                if (selectedComponents[category] === id) {
+                    selectedComponents[category] = null;
+                    card.classList.remove('selected');
+                    card.querySelector('.check-indicator').style.display = 'none';
+                    playClickSound();
+                } else {
+                    document.querySelectorAll(`.component-card[data-category="${category}"]`).forEach(c => {
+                        c.classList.remove('selected');
+                        c.querySelector('.check-indicator').style.display = 'none';
+                    });
+                    selectedComponents[category] = id;
+                    card.classList.add('selected');
+                    card.querySelector('.check-indicator').style.display = 'block';
+                    playSelectSound();
+                }
+            }
+
+            updateUI();
+            updateRobotPreview();
+        }
+
+        // Update UI
+        function updateUI() {
+            document.getElementById('sensor-counter').textContent = `${selectedComponents.sensors.length}/2`;
+            document.getElementById('locomotion-counter').textContent = selectedComponents.locomotion ? '1/1' : '0/1';
+            document.getElementById('power-counter').textContent = selectedComponents.power ? '1/1' : '0/1';
+            document.getElementById('armor-counter').textContent = selectedComponents.armor ? '1/1' : '0/1';
+
+            document.getElementById('dot-s1').className = 'progress-dot' + (selectedComponents.sensors.length >= 1 ? ' complete' : '');
+            document.getElementById('dot-s2').className = 'progress-dot' + (selectedComponents.sensors.length >= 2 ? ' complete' : '');
+            document.getElementById('dot-loc').className = 'progress-dot' + (selectedComponents.locomotion ? ' complete' : '');
+            document.getElementById('dot-pow').className = 'progress-dot' + (selectedComponents.power ? ' complete' : '');
+            document.getElementById('dot-arm').className = 'progress-dot' + (selectedComponents.armor ? ' complete' : '');
+
+            const total = selectedComponents.sensors.length + (selectedComponents.locomotion ? 1 : 0) + (selectedComponents.power ? 1 : 0) + (selectedComponents.armor ? 1 : 0);
+            document.getElementById('submit-btn').disabled = total !== 5;
+
+            document.querySelectorAll('.component-card[data-category="sensors"]').forEach(card => {
+                if (selectedComponents.sensors.length >= 2 && !card.classList.contains('selected')) {
+                    card.classList.add('disabled');
+                } else {
+                    card.classList.remove('disabled');
+                }
+            });
+        }
+
+        // Update robot preview
+        function updateRobotPreview() {
+            const mission = missions[currentMission];
+            document.getElementById('robot-preview-visual').textContent = mission?.robotEmoji || '🤖';
+
+            const getName = (cat, id) => {
+                const comp = components[cat]?.find(c => c.id === id);
+                return comp ? comp.name : '—';
+            };
+
+            const s1 = selectedComponents.sensors[0];
+            const s2 = selectedComponents.sensors[1];
+
+            document.getElementById('badge-s1').textContent = `S1: ${s1 ? getName('sensors', s1) : '—'}`;
+            document.getElementById('badge-s1').className = 'component-badge' + (s1 ? ' active' : '');
+
+            document.getElementById('badge-s2').textContent = `S2: ${s2 ? getName('sensors', s2) : '—'}`;
+            document.getElementById('badge-s2').className = 'component-badge' + (s2 ? ' active' : '');
+
+            document.getElementById('badge-loc').textContent = `Move: ${selectedComponents.locomotion ? getName('locomotion', selectedComponents.locomotion) : '—'}`;
+            document.getElementById('badge-loc').className = 'component-badge' + (selectedComponents.locomotion ? ' active' : '');
+
+            document.getElementById('badge-pow').textContent = `Power: ${selectedComponents.power ? getName('power', selectedComponents.power) : '—'}`;
+            document.getElementById('badge-pow').className = 'component-badge' + (selectedComponents.power ? ' active' : '');
+
+            document.getElementById('badge-arm').textContent = `Armor: ${selectedComponents.armor ? getName('armor', selectedComponents.armor) : '—'}`;
+            document.getElementById('badge-arm').className = 'component-badge' + (selectedComponents.armor ? ' active' : '');
+        }
+
+        // Calculate score
+        function calculateScore() {
+            const mission = missions[currentMission];
+            let score = 0;
+            const breakdown = [];
+
+            const sensor1Correct = mission.correct.sensors.includes(selectedComponents.sensors[0]);
+            breakdown.push({ category: 'Sensor 1', selected: selectedComponents.sensors[0], correct: sensor1Correct, weight: weights.sensor1 });
+            if (sensor1Correct) score += weights.sensor1;
+
+            const sensor2Correct = mission.correct.sensors.includes(selectedComponents.sensors[1]);
+            breakdown.push({ category: 'Sensor 2', selected: selectedComponents.sensors[1], correct: sensor2Correct, weight: weights.sensor2 });
+            if (sensor2Correct) score += weights.sensor2;
+
+            const locCorrect = selectedComponents.locomotion === mission.correct.locomotion;
+            breakdown.push({ category: 'Locomotion', selected: selectedComponents.locomotion, correct: locCorrect, weight: weights.locomotion });
+            if (locCorrect) score += weights.locomotion;
+
+            const powCorrect = selectedComponents.power === mission.correct.power;
+            breakdown.push({ category: 'Power', selected: selectedComponents.power, correct: powCorrect, weight: weights.power });
+            if (powCorrect) score += weights.power;
+
+            const armCorrect = selectedComponents.armor === mission.correct.armor;
+            breakdown.push({ category: 'Armor', selected: selectedComponents.armor, correct: armCorrect, weight: weights.armor });
+            if (armCorrect) score += weights.armor;
+
+            return { score, breakdown };
+        }
+
+        // Submit design
+        function submitDesign() {
+            const { score, breakdown } = calculateScore();
+
+            // Stop ambient sound
+            stopAmbient();
+
+            playClickSound();
+
+            document.getElementById('bg-video').src = missions[currentMission].video;
+            document.getElementById('phase-selection').classList.remove('active');
+            document.getElementById('phase-results').classList.add('active');
+
+            const scoreCircle = document.getElementById('score-circle');
+            scoreCircle.className = 'score-circle';
+            if (score >= 80) scoreCircle.classList.add('high-score');
+            else if (score >= 50) scoreCircle.classList.add('medium-score');
+            else scoreCircle.classList.add('low-score');
+
+            // Play score sound after animation
+            setTimeout(() => playScoreSound(score), 2000);
+
+            animateScore(score);
+
+            const mission = missions[currentMission];
+            document.getElementById('robot-emoji').textContent = mission.robotEmoji;
+            document.getElementById('robot-caption').textContent = `${mission.name} — Robot Configuration`;
+            document.getElementById('robot-badge').textContent = currentMission.toUpperCase() + ' ROBOT';
+
+            const feedbackCard = document.getElementById('feedback-card');
+            feedbackCard.className = 'feedback-card';
+            if (score >= 80) {
+                feedbackCard.classList.add('high');
+                document.getElementById('feedback-title').textContent = '🎉 Mission Success!';
+                document.getElementById('feedback-text').textContent = 'Your robot design is excellent! This configuration matches real-world engineering solutions.';
+            } else if (score >= 50) {
+                feedbackCard.classList.add('medium');
+                document.getElementById('feedback-title').textContent = '⚠️ Partial Success';
+                document.getElementById('feedback-text').textContent = 'Your design would function, but some choices could be optimized.';
+            } else {
+                feedbackCard.classList.add('low');
+                document.getElementById('feedback-title').textContent = '❌ Design Challenge';
+                document.getElementById('feedback-text').textContent = 'Your current configuration needs improvement for this environment.';
+            }
+
+            const breakdownList = document.getElementById('breakdown-list');
+            breakdownList.innerHTML = breakdown.map(item => {
+                const compName = getComponentName(item.category.toLowerCase(), item.selected);
+                return `
+                    <div class="breakdown-item">
+                        <div class="breakdown-left">
+                            <div class="breakdown-icon ${item.correct ? 'correct' : 'incorrect'}">${item.correct ? '✓' : '✗'}</div>
+                            <div>
+                                <div class="breakdown-category">${item.category}</div>
+                                <div class="breakdown-component">${compName}</div>
+                            </div>
+                        </div>
+                        <span class="breakdown-points ${item.correct ? 'correct' : 'incorrect'}">${item.correct ? `+${item.weight}%` : '+0%'}</span>
+                    </div>
+                `;
+            }).join('');
+
+            // Show confetti for high scores
+            if (score >= 80) {
+                launchConfetti();
+            }
+        }
+
+        // Get component name
+        function getComponentName(category, id) {
+            if (category.includes('sensor')) {
+                const sensor = components.sensors.find(s => s.id === id);
+                return sensor ? `${sensor.emoji} ${sensor.name}` : id;
+            }
+            const comp = components[category]?.find(c => c.id === id);
+            return comp ? `${comp.emoji} ${comp.name}` : id;
+        }
+
+        // Animate score
+        function animateScore(targetScore) {
+            let currentScore = 0;
+            const duration = 2000;
+            const startTime = performance.now();
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                currentScore = Math.round(easeOut * targetScore);
+                document.getElementById('score-value').textContent = `${currentScore}%`;
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                }
+            }
+
+            requestAnimationFrame(update);
+        }
+
+        // Launch confetti
+        function launchConfetti() {
+            const container = document.getElementById('confetti-container');
+            const colors = ['#00D4FF', '#00FF88', '#FF6B35', '#FFD93D', '#FF4757'];
+
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    container.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 30);
+            }
+        }
+
+        // Share score
+        function shareScore() {
+            const { score } = calculateScore();
+            const mission = missions[currentMission];
+            const text = `🤖 Robot Command Center\n${mission.name}\nScore: ${score}%\nCan you beat my score? 🚀`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Robot Command Center',
+                    text: text,
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(text + '\n' + window.location.href);
+                alert('Score copied to clipboard!');
+            }
+        }
+
+        // Toggle theme
+        function toggleTheme() {
+            isDarkTheme = !isDarkTheme;
+            document.body.setAttribute('data-theme', isDarkTheme ? 'dark' : 'light');
+            document.querySelector('.theme-toggle').textContent = isDarkTheme ? '🌙' : '☀️';
+        }
+
+        // Navigation functions
+        function goToMissions() {
+            // Stop ambient sound
+            stopAmbient();
+            playClickSound();
+
+            document.getElementById('phase-results').classList.remove('active');
+            document.getElementById('phase-selection').classList.remove('active');
+            document.getElementById('phase-missions').classList.add('active');
+            currentMission = null;
+            resetSelections();
+        }
+
+        function goToSelection() {
+            playClickSound();
+            document.getElementById('phase-results').classList.remove('active');
+            document.getElementById('phase-selection').classList.add('active');
+            document.getElementById('bg-video').src = missions[currentMission].video;
+            setTimeout(() => playAmbientSound(currentMission), 100);
+            resetSelections();
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+
+<script>
+/**
+ * Iframe 元素高亮注入脚本
+ * 需要在目标网站中引入此脚本来支持跨域 iframe 高亮功能
+ *
+ * 使用方法：
+ * 1. 将此脚本添加到目标网站的 HTML 中
+ * 2. 或通过浏览器扩展、用户脚本等方式注入
+ */
+
+(function () {
+  "use strict";
+
+  // 检查是否在 iframe 中
+  if (window.self === window.top) {
+    return; // 不在 iframe 中，不执行
+  }
+
+  // 检查是否已经初始化过
+  if (window.__iframeHighlightInitialized) {
+    return;
+  }
+  window.__iframeHighlightInitialized = true;
+  console.log("Iframe 高亮脚本已加载");
+
+  // 创建高亮覆盖层
+  var overlay = document.createElement("div");
+  overlay.id = "iframe-highlight-overlay";
+  overlay.style.cssText = "\n    position: fixed;\n    top: 0;\n    left: 0;\n    width: 100vw;\n    height: 100vh;\n    pointer-events: none;\n    z-index: 999999;\n    overflow: hidden;\n  ";
+
+  // 创建悬停高亮框（虚线边框）
+  var highlightBox = document.createElement("div");
+  highlightBox.id = "iframe-highlight-box";
+  highlightBox.style.cssText = "\n    position: absolute;\n    border: 2px dashed #007AFF;\n    background: rgba(0, 122, 255, 0.08);\n    pointer-events: none;\n    display: none;\n    transition: all 0.1s ease;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);\n    border-radius: 2px;\n  ";
+
+  // 创建选中节点的常驻高亮框（实线边框）
+  var selectedBox = document.createElement("div");
+  selectedBox.id = "iframe-selected-box";
+  selectedBox.style.cssText = "\n    position: absolute;\n    border: 2px solid #007AFF;\n    pointer-events: none;\n    display: none;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 8px rgba(255, 107, 53, 0.4);\n    border-radius: 2px;\n    z-index: 1000000;\n  ";
+
+  // 创建悬停标签显示
+  var tagLabel = document.createElement("div");
+  tagLabel.id = "iframe-tag-label";
+  tagLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 2px 6px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 2px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000001;\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);\n    font-weight: 500;\n  ";
+
+  // 创建选中节点标签
+  var selectedLabel = document.createElement("div");
+  selectedLabel.id = "iframe-selected-label";
+  selectedLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 3px 8px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 3px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000002;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);\n    font-weight: 600;\n  ";
+  overlay.appendChild(highlightBox);
+  overlay.appendChild(selectedBox);
+  overlay.appendChild(tagLabel);
+  overlay.appendChild(selectedLabel);
+  document.body.appendChild(overlay);
+
+  // 存储当前选中的元素
+  var selectedElement = null;
+  var highlightEnabled = false;
+
+  // 更新选中元素的高亮显示
+  function updateSelectedHighlight(element) {
+    console.log("updateSelectedHighlight called with:", element);
+    if (!element) {
+      selectedBox.style.display = "none";
+      selectedLabel.style.display = "none";
+      selectedElement = null;
+      console.log("Cleared selected highlight");
+      return;
+    }
+    selectedElement = element;
+    var rect = element.getBoundingClientRect();
+    console.log("Selected element rect:", rect);
+
+    // 更新选中高亮框位置
+    selectedBox.style.display = "block";
+    selectedBox.style.left = "".concat(rect.left - 2, "px");
+    selectedBox.style.top = "".concat(rect.top - 2, "px");
+    selectedBox.style.width = "".concat(rect.width + 4, "px");
+    selectedBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新选中标签位置和内容
+    selectedLabel.style.display = "block";
+    selectedLabel.textContent = "\u2713 <".concat(element.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 28;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 5) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    var labelWidth = selectedLabel.offsetWidth || 100; // 预估宽度
+    if (labelLeft + labelWidth > window.innerWidth - 10) {
+      labelLeft = window.innerWidth - labelWidth - 10;
+    }
+    selectedLabel.style.left = "".concat(Math.max(5, labelLeft), "px");
+    selectedLabel.style.top = "".concat(labelTop, "px");
+    console.log("Selected highlight positioned at:", {
+      left: selectedBox.style.left,
+      top: selectedBox.style.top,
+      width: selectedBox.style.width,
+      height: selectedBox.style.height
+    });
+  }
+  function getElementSelector(element) {
+    if (!(element instanceof Element)) throw new Error('Argument must be a DOM element');
+    var segments = [];
+    var current = element;
+    while (current !== document.documentElement) {
+      var selector = '';
+      // 优先检查唯一ID
+      if (current.id && document.querySelectorAll("#".concat(current.id)).length === 1) {
+        segments.unshift("#".concat(current.id));
+        break; // ID唯一，无需继续向上
+      }
+
+      // 生成类名选择器（取第一个有效类名）
+      var classes = Array.from(current.classList).filter(function (c) {
+        return !c.startsWith('js-');
+      });
+      var className = classes.length > 0 ? ".".concat(classes[0]) : '';
+
+      // 生成位置索引（nth-child）
+      var tag = current.tagName.toLowerCase();
+      if (!className) {
+        var siblings = Array.from(current.parentNode.children);
+        var index = siblings.findIndex(function (el) {
+          return el === current;
+        }) + 1;
+        selector = "".concat(tag, ":nth-child(").concat(index, ")");
+      } else {
+        selector = className;
+      }
+      segments.unshift(selector);
+      current = current.parentElement;
+    }
+
+    // 处理根元素
+    if (current === document.documentElement) {
+      segments.unshift('html');
+    }
+    return segments.join(' > ');
+  }
+
+  // 获取元素文本内容
+  function getElementText(element) {
+    var _element$textContent;
+    if (element.tagName === "INPUT") {
+      return element.value || element.placeholder || "";
+    }
+    if (element.tagName === "TEXTAREA") {
+      return element.value || element.placeholder || "";
+    }
+    var text = ((_element$textContent = element.textContent) === null || _element$textContent === void 0 ? void 0 : _element$textContent.trim()) || "";
+    return text.length > 50 ? text.substring(0, 50) + "..." : text;
+  }
+
+  // 获取元素属性信息
+  function getElementAttributes(element) {
+    var attrs = {};
+    for (var i = 0; i < element.attributes.length; i++) {
+      var attr = element.attributes[i];
+      attrs[attr.name] = attr.value;
+    }
+    return attrs;
+  }
+
+  // 鼠标悬停事件处理
+  function handleMouseOver(e) {
+    if (!highlightEnabled) return;
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免高亮 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 如果是已选中的元素，不显示悬停高亮
+    if (target === selectedElement) {
+      highlightBox.style.display = "none";
+      tagLabel.style.display = "none";
+      return;
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+
+    // 更新悬停高亮框位置
+    highlightBox.style.display = "block";
+    highlightBox.style.left = "".concat(rect.left - 2, "px");
+    highlightBox.style.top = "".concat(rect.top - 2, "px");
+    highlightBox.style.width = "".concat(rect.width + 4, "px");
+    highlightBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新标签位置和内容
+    tagLabel.style.display = "block";
+    tagLabel.textContent = "<".concat(target.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 22;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 0) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    if (labelLeft + tagLabel.offsetWidth > window.innerWidth) {
+      labelLeft = window.innerWidth - tagLabel.offsetWidth - 5;
+    }
+    tagLabel.style.left = "".concat(Math.max(0, labelLeft), "px");
+    tagLabel.style.top = "".concat(labelTop, "px");
+
+    // 发送消息到父窗口
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 鼠标离开事件处理
+  function handleMouseOut(e) {
+    if (!highlightEnabled) return;
+    var relatedTarget = e.relatedTarget;
+
+    // 如果鼠标移动到高亮相关元素上，不隐藏高亮
+    if (relatedTarget && (relatedTarget === highlightBox || relatedTarget === tagLabel || relatedTarget === overlay || relatedTarget === selectedBox || relatedTarget === selectedLabel)) {
+      return;
+    }
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: null,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 点击事件处理
+  function handleClick(e) {
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免处理 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 检查是否是交互元素，这些元素需要保留默认行为
+    var isInteractiveElement = ['input', 'textarea', 'select', 'button', 'a'].includes(target.tagName.toLowerCase());
+
+    // 如果高亮功能启用，对于非交互元素阻止默认行为和事件传播
+    if (highlightEnabled) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+    console.log("Element clicked:", {
+      tagName: target.tagName,
+      selector: selector,
+      rect: rect
+    });
+
+    // 立即更新选中高亮
+    updateSelectedHighlight(target);
+
+    // 隐藏悬停高亮，因为现在是选中状态
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-click",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 监听来自父窗口的消息
+  function handleParentMessage(event) {
+    console.log("Received message from parent:", event.data);
+    if (event.data.type === "iframe-highlight-toggle") {
+      var enabled = event.data.enabled;
+      console.log("Highlight toggle:", enabled);
+      if (enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "enable-iframe-highlight") {
+      console.log("Enable iframe highlight");
+      enableHighlight();
+    } else if (event.data.type === "disable-iframe-highlight") {
+      console.log("Disable iframe highlight");
+      disableHighlight();
+    } else if (event.data.type === "toggle-iframe-highlight") {
+      var _enabled = event.data.enabled !== undefined ? event.data.enabled : !highlightEnabled;
+      console.log("Toggle iframe highlight to:", _enabled);
+      if (_enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "update-selected-element") {
+      var selector = event.data.selector;
+      console.log("Update selected element with selector:", selector);
+      if (selector) {
+        try {
+          var element = document.querySelector(selector);
+          console.log("Found element by selector:", element);
+          updateSelectedHighlight(element);
+        } catch (error) {
+          console.warn("Failed to select element:", error);
+          updateSelectedHighlight(null);
+        }
+      } else {
+        updateSelectedHighlight(null);
+      }
+    } else if (event.data.type === "clear-selected-element") {
+      console.log("Clear selected element");
+      updateSelectedHighlight(null);
+    }
+  }
+
+  // 启用高亮功能
+  function enableHighlight() {
+    console.log("Enabling highlight");
+    document.addEventListener("mouseover", handleMouseOver, true);
+    document.addEventListener("mouseout", handleMouseOut, true);
+    document.addEventListener("click", handleClick, true);
+    highlightEnabled = true;
+    overlay.style.display = "block";
+  }
+
+  // 禁用高亮功能
+  function disableHighlight() {
+    console.log("Disabling highlight");
+    highlightEnabled = false;
+    // 保持事件监听器，但通过 highlightEnabled 变量控制行为
+    // 这样可以保留选中状态的显示
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    // 不隐藏 selectedBox 和 selectedLabel，保留选中状态
+  }
+
+  // 完全禁用高亮功能（移除所有监听器）
+  function fullyDisableHighlight() {
+    console.log("Fully disabling highlight");
+    highlightEnabled = false;
+    document.removeEventListener("mouseover", handleMouseOver, true);
+    document.removeEventListener("mouseout", handleMouseOut, true);
+    document.removeEventListener("click", handleClick, true);
+    overlay.style.display = "none";
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    selectedBox.style.display = "none";
+    selectedLabel.style.display = "none";
+  }
+
+  // 添加事件监听
+  enableHighlight();
+  window.addEventListener("message", handleParentMessage);
+
+  // 暴露全局函数供外部调用
+  window.__iframeHighlightControl = {
+    enable: enableHighlight,
+    disable: disableHighlight,
+    fullyDisable: fullyDisableHighlight,
+    isEnabled: function isEnabled() {
+      return highlightEnabled;
+    },
+    getSelectedElement: function getSelectedElement() {
+      return selectedElement;
+    },
+    updateSelected: updateSelectedHighlight,
+    // 通过消息发送开关控制
+    sendToggleMessage: function sendToggleMessage(enabled) {
+      window.parent.postMessage({
+        type: 'iframe-highlight-status',
+        enabled: enabled || highlightEnabled,
+        source: 'iframe-highlight-injector'
+      }, '*');
+    }
+  };
+
+  // 通知父窗口脚本已加载
+  try {
+    window.parent.postMessage({
+      type: "iframe-highlight-ready",
+      data: {
+        url: window.location.href,
+        userAgent: navigator.userAgent,
+        timestamp: Date.now()
+      },
+      source: "iframe-highlight-injector"
+    }, "*");
+  } catch (error) {
+    console.warn("无法发送就绪消息到父窗口:", error);
+  }
+
+  // 清理函数
+  window.__iframeHighlightCleanup = function () {
+    fullyDisableHighlight();
+    window.removeEventListener("message", handleParentMessage);
+    if (overlay.parentElement) {
+      overlay.parentElement.removeChild(overlay);
+    }
+    delete window.__iframeHighlightInitialized;
+    delete window.__iframeHighlightCleanup;
+  };
+})();
+
+</script>
