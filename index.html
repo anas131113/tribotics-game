@@ -3,31 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ROBOT COMMAND CENTER</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <title>Robot Command Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
         :root {
-            --primary: #00D4FF;
-            --primary-dark: #0099CC;
-            --secondary: #FF6B35;
-            --accent: #00FF88;
-            --bg-dark: #0A0E14;
-            --surface: rgba(21, 27, 36, 0.9);
-            --surface-light: rgba(30, 39, 50, 0.85);
-            --text-primary: #FFFFFF;
-            --text-secondary: #8B9CAF;
-            --error: #FF4757;
-            --warning: #FFD93D;
-            --border-radius: 16px;
-            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --primary: #0ea5e9;
+            --primary-dark: #0284c7;
+            --secondary: #64748b;
+            --accent: #22c55e;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --surface: rgba(30, 41, 59, 0.95);
+            --surface-light: rgba(51, 65, 85, 0.5);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --success: #22c55e;
+            --border-radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         [data-theme="light"] {
-            --bg-dark: #F0F4F8;
+            --bg-dark: #f8fafc;
+            --bg-card: #ffffff;
             --surface: rgba(255, 255, 255, 0.95);
-            --surface-light: rgba(255, 255, 255, 0.9);
-            --text-primary: #1a1a1a;
-            --text-secondary: #5a6a7a;
+            --surface-light: rgba(241, 245, 249, 0.8);
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
         }
 
         * {
@@ -37,13 +41,20 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--bg-dark);
             color: var(--text-primary);
             min-height: 100vh;
             overflow-x: hidden;
             line-height: 1.6;
-            transition: background 0.5s, color 0.5s;
+        }
+
+        /* Icon Styles */
+        .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-style: normal;
         }
 
         /* Theme Toggle */
@@ -52,23 +63,31 @@
             top: 20px;
             right: 80px;
             z-index: 1000;
-            background: var(--surface);
+            background: var(--bg-card);
             border: 1px solid var(--primary);
             border-radius: 50%;
-            width: 50px;
-            height: 50px;
+            width: 48px;
+            height: 48px;
             cursor: pointer;
-            font-size: 24px;
             display: flex;
             align-items: center;
             justify-content: center;
             transition: var(--transition);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
         }
 
         .theme-toggle:hover {
-            transform: rotate(180deg) scale(1.1);
             background: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .theme-toggle .icon {
+            font-size: 20px;
+            color: var(--primary);
+        }
+
+        .theme-toggle:hover .icon {
+            color: white;
         }
 
         /* Sound Toggle */
@@ -77,31 +96,42 @@
             top: 20px;
             right: 140px;
             z-index: 1000;
-            background: var(--surface);
+            background: var(--bg-card);
             border: 1px solid var(--accent);
             border-radius: 50%;
-            width: 50px;
-            height: 50px;
+            width: 48px;
+            height: 48px;
             cursor: pointer;
-            font-size: 24px;
             display: flex;
             align-items: center;
             justify-content: center;
             transition: var(--transition);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
         }
 
         .sound-toggle:hover {
-            transform: scale(1.1);
             background: var(--accent);
         }
 
+        .sound-toggle .icon {
+            font-size: 20px;
+            color: var(--accent);
+        }
+
+        .sound-toggle:hover .icon {
+            color: white;
+        }
+
         .sound-toggle.muted {
-            border-color: var(--text-secondary);
+            border-color: var(--secondary);
             opacity: 0.7;
         }
 
-        /* Volume Slider */
+        .sound-toggle.muted .icon {
+            color: var(--secondary);
+        }
+
+        /* Volume Control */
         .volume-control {
             position: fixed;
             bottom: 20px;
@@ -110,46 +140,41 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            background: var(--surface);
-            padding: 10px 15px;
+            background: var(--bg-card);
+            padding: 10px 16px;
             border-radius: 25px;
-            border: 1px solid var(--accent);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--surface-light);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
         }
 
-        .volume-control .vol-icon {
-            font-size: 18px;
+        .volume-control .icon {
+            font-size: 16px;
+            color: var(--text-secondary);
         }
 
         .volume-slider {
             -webkit-appearance: none;
             appearance: none;
             width: 100px;
-            height: 6px;
-            border-radius: 3px;
-            background: var(--text-secondary);
+            height: 4px;
+            border-radius: 2px;
+            background: var(--surface-light);
             outline: none;
-            opacity: 0.7;
-            transition: opacity 0.2s;
-        }
-
-        .volume-slider:hover {
-            opacity: 1;
         }
 
         .volume-slider::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
-            width: 16px;
-            height: 16px;
+            width: 14px;
+            height: 14px;
             border-radius: 50%;
             background: var(--accent);
             cursor: pointer;
         }
 
         .volume-slider::-moz-range-thumb {
-            width: 16px;
-            height: 16px;
+            width: 14px;
+            height: 14px;
             border-radius: 50%;
             background: var(--accent);
             cursor: pointer;
@@ -175,7 +200,7 @@
             min-height: 100%;
             transform: translate(-50%, -50%);
             object-fit: cover;
-            filter: brightness(0.9) saturate(1.1);
+            filter: brightness(0.4) saturate(1.1);
         }
 
         .video-overlay {
@@ -186,24 +211,17 @@
             height: 100%;
             z-index: -1;
             background: linear-gradient(135deg,
-                rgba(10, 14, 20, 0.45) 0%,
-                rgba(10, 14, 20, 0.3) 50%,
-                rgba(10, 14, 20, 0.4) 100%);
+                rgba(15, 23, 42, 0.7) 0%,
+                rgba(15, 23, 42, 0.5) 50%,
+                rgba(15, 23, 42, 0.6) 100%);
             pointer-events: none;
-        }
-
-        [data-theme="light"] .video-overlay {
-            background: linear-gradient(135deg,
-                rgba(255, 255, 255, 0.3) 0%,
-                rgba(255, 255, 255, 0.2) 50%,
-                rgba(255, 255, 255, 0.25) 100%);
         }
 
         /* Container */
         .container {
-            max-width: 1300px;
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 60px 24px;
+            padding: 80px 24px;
             position: relative;
             z-index: 1;
         }
@@ -211,7 +229,7 @@
         /* Header */
         .header {
             text-align: center;
-            margin-bottom: 50px;
+            margin-bottom: 60px;
             animation: fadeInDown 0.8s ease-out;
         }
 
@@ -219,155 +237,45 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 8px 20px;
-            background: rgba(0, 212, 255, 0.15);
-            border: 1px solid rgba(0, 212, 255, 0.4);
-            border-radius: 30px;
+            padding: 6px 16px;
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            border-radius: 20px;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             color: var(--primary);
-            margin-bottom: 20px;
+            margin-bottom: 24px;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
         }
 
-        .header-badge::before {
-            content: '';
-            width: 8px;
-            height: 8px;
+        .header-badge .status-dot {
+            width: 6px;
+            height: 6px;
             background: var(--accent);
             border-radius: 50%;
-            animation: pulse-glow 2s infinite;
+            animation: pulse 2s infinite;
         }
 
-        @keyframes pulse-glow {
-            0%, 100% { box-shadow: 0 0 5px var(--accent); }
-            50% { box-shadow: 0 0 20px var(--accent), 0 0 30px var(--accent); }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
         }
 
         .header h1 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2.5rem, 6vw, 4rem);
-            font-weight: 900;
-            background: linear-gradient(135deg, var(--text-primary) 0%, var(--primary) 50%, var(--accent) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: var(--text-primary);
             margin-bottom: 16px;
-            letter-spacing: 3px;
+            letter-spacing: -0.5px;
         }
 
         .header p {
-            font-size: 1.2rem;
-            color: var(--text-secondary);
-            max-width: 650px;
-            margin: 0 auto;
-            line-height: 1.8;
-        }
-
-        /* Tutorial Overlay */
-        .tutorial-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.9);
-            z-index: 2000;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(10px);
-        }
-
-        .tutorial-overlay.active {
-            display: flex;
-        }
-
-        .tutorial-card {
-            background: var(--surface);
-            border: 2px solid var(--primary);
-            border-radius: 24px;
-            max-width: 500px;
-            width: 90%;
-            padding: 40px;
-            text-align: center;
-            animation: tutorialPop 0.5s ease-out;
-        }
-
-        @keyframes tutorialPop {
-            from { opacity: 0; transform: scale(0.8); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        .tutorial-icon {
-            font-size: 80px;
-            margin-bottom: 20px;
-            animation: tutorialBounce 1s ease-in-out infinite;
-        }
-
-        @keyframes tutorialBounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
-        }
-
-        .tutorial-card h2 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.8rem;
-            color: var(--primary);
-            margin-bottom: 16px;
-        }
-
-        .tutorial-card p {
-            color: var(--text-secondary);
-            margin-bottom: 30px;
             font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
             line-height: 1.7;
-        }
-
-        .tutorial-steps {
-            text-align: left;
-            margin: 20px 0;
-        }
-
-        .tutorial-step {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px;
-            margin-bottom: 8px;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 12px;
-        }
-
-        .tutorial-step-num {
-            width: 30px;
-            height: 30px;
-            background: var(--primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            color: var(--bg-dark);
-        }
-
-        .tutorial-btn {
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            border: none;
-            color: var(--bg-dark);
-            padding: 16px 40px;
-            border-radius: 12px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .tutorial-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
         }
 
         /* Phase System */
@@ -381,131 +289,112 @@
         }
 
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(40px); }
+            from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-40px); }
+            from { opacity: 0; transform: translateY(-30px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Mission Grid */
+        /* Section Title */
         .section-title {
             text-align: center;
-            margin-bottom: 50px;
+            margin-bottom: 40px;
         }
 
         .section-title h2 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 2rem;
-            margin-bottom: 12px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
         }
 
+        .section-title p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Mission Grid */
         .mission-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 24px;
-            margin-top: 40px;
+            margin-top: 32px;
         }
 
         .mission-card {
-            background: var(--surface);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--bg-card);
+            border: 1px solid var(--surface-light);
             border-radius: var(--border-radius);
             overflow: hidden;
             cursor: pointer;
             transition: var(--transition);
             position: relative;
-            backdrop-filter: blur(20px);
         }
 
-        .mission-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
-            z-index: 1;
+        .mission-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
         }
 
         .mission-card-image {
-            height: 180px;
+            height: 160px;
             background-size: cover;
             background-position: center;
             position: relative;
-            transition: var(--transition);
         }
 
-        .mission-card:hover .mission-card-image {
-            transform: scale(1.1);
-        }
-
-        .mission-card[data-mission="volcano"] .mission-card-image {
-            background: linear-gradient(180deg, #ff6b35 0%, #c0392b 50%, #2c3e50 100%);
-        }
-
-        .mission-card[data-mission="volcano"] .mission-card-image::after,
-        .mission-card[data-mission="space"] .mission-card-image::after,
-        .mission-card[data-mission="ocean"] .mission-card-image::after,
-        .mission-card[data-mission="arctic"] .mission-card-image::after,
-        .mission-card[data-mission="desert"] .mission-card-image::after,
-        .mission-card[data-mission="jungle"] .mission-card-image::after {
+        .mission-card-image::after {
+            content: '';
             position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 70px;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(transparent, var(--bg-card));
         }
-
-        .mission-card[data-mission="volcano"] .mission-card-image::after { content: '🌋'; }
-        .mission-card[data-mission="space"] .mission-card-image::after { content: '🚀'; }
-        .mission-card[data-mission="ocean"] .mission-card-image::after { content: '🌊'; }
-        .mission-card[data-mission="arctic"] .mission-card-image::after { content: '❄️'; }
-        .mission-card[data-mission="desert"] .mission-card-image::after { content: '🏜️'; }
-        .mission-card[data-mission="jungle"] .mission-card-image::after { content: '🌿'; }
 
         .mission-difficulty {
             position: absolute;
             top: 12px;
             right: 12px;
-            padding: 6px 12px;
-            border-radius: 20px;
+            padding: 4px 10px;
+            border-radius: 12px;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            font-weight: 600;
-            z-index: 3;
+            font-size: 0.7rem;
+            font-weight: 500;
+            z-index: 2;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
-        .mission-difficulty.hard { background: rgba(255, 107, 53, 0.9); color: white; }
-        .mission-difficulty.medium { background: rgba(255, 217, 61, 0.9); color: #1a1a1a; }
-        .mission-difficulty.easy { background: rgba(0, 255, 136, 0.9); color: #1a1a1a; }
+        .mission-difficulty.hard { background: rgba(239, 68, 68, 0.9); color: white; }
+        .mission-difficulty.medium { background: rgba(245, 158, 11, 0.9); color: white; }
+        .mission-difficulty.easy { background: rgba(34, 197, 94, 0.9); color: white; }
 
         .mission-card-content {
-            position: relative;
-            z-index: 2;
             padding: 20px;
         }
 
         .mission-card h3 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
             margin-bottom: 8px;
-            color: var(--primary);
+            color: var(--text-primary);
         }
 
         .mission-card p {
             color: var(--text-secondary);
             font-size: 0.9rem;
             line-height: 1.5;
-            margin-bottom: 12px;
+            margin-bottom: 16px;
         }
 
         .mission-meta {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
@@ -514,28 +403,27 @@
             align-items: center;
             gap: 4px;
             padding: 4px 10px;
-            background: rgba(0, 212, 255, 0.15);
-            border-radius: 15px;
+            background: var(--surface-light);
+            border-radius: 12px;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            color: var(--primary);
+            font-size: 0.7rem;
+            color: var(--text-secondary);
         }
 
-        .mission-card:hover {
-            border-color: var(--primary);
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 25px 50px rgba(0, 212, 255, 0.2), 0 0 40px rgba(0, 212, 255, 0.1);
+        .mission-tag .icon {
+            font-size: 12px;
+            color: var(--primary);
         }
 
         /* Selection Interface */
         .selection-header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 32px;
         }
 
         .selection-header h2 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 2rem;
+            font-size: 1.5rem;
+            font-weight: 600;
             margin-bottom: 8px;
         }
 
@@ -543,58 +431,148 @@
             display: inline-flex;
             align-items: center;
             gap: 12px;
-            padding: 10px 20px;
-            background: var(--surface);
-            border-radius: 25px;
-            border: 1px solid rgba(0, 212, 255, 0.3);
+            padding: 12px 20px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--surface-light);
             margin-top: 16px;
         }
 
         .mission-indicator-icon {
-            width: 36px;
-            height: 36px;
+            width: 40px;
+            height: 40px;
             background: linear-gradient(135deg, var(--primary), var(--accent));
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        .mission-indicator-icon .icon {
             font-size: 18px;
+            color: white;
         }
 
         .mission-indicator-name {
-            font-family: 'Orbitron', sans-serif;
+            font-weight: 500;
             font-size: 0.95rem;
+        }
+
+        /* Mission Hint Section */
+        .mission-hint-panel {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(34, 197, 94, 0.05));
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            margin-bottom: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-hint-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--accent));
+        }
+
+        .hint-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .hint-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hint-icon .icon {
+            font-size: 18px;
+            color: white;
+        }
+
+        .hint-title {
+            font-size: 1rem;
+            font-weight: 600;
             color: var(--primary);
+        }
+
+        .hint-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .hint-item {
+            display: flex;
+            gap: 12px;
+        }
+
+        .hint-item-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--surface-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .hint-item-icon .icon {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .hint-item-content h4 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+        }
+
+        .hint-item-content p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
         }
 
         /* Robot Preview Panel */
         .robot-preview-panel {
-            background: var(--surface);
-            border: 1px solid rgba(0, 212, 255, 0.3);
+            background: var(--bg-card);
+            border: 1px solid var(--surface-light);
             border-radius: var(--border-radius);
             padding: 20px;
-            margin-bottom: 30px;
+            margin-bottom: 32px;
             display: flex;
             align-items: center;
-            gap: 20px;
-            backdrop-filter: blur(20px);
+            gap: 24px;
         }
 
         .robot-preview-visual {
-            width: 120px;
-            height: 120px;
-            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 255, 136, 0.1));
-            border-radius: 20px;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(34, 197, 94, 0.1));
+            border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 60px;
-            animation: robotPreviewFloat 3s ease-in-out infinite;
+            flex-shrink: 0;
         }
 
-        @keyframes robotPreviewFloat {
-            0%, 100% { transform: translateY(0) rotate(-2deg); }
-            50% { transform: translateY(-10px) rotate(2deg); }
+        .robot-preview-visual .icon {
+            font-size: 48px;
+            color: var(--primary);
         }
 
         .robot-preview-info {
@@ -602,9 +580,10 @@
         }
 
         .robot-preview-info h4 {
-            font-family: 'Orbitron', sans-serif;
-            color: var(--primary);
-            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
         }
 
         .robot-components-preview {
@@ -616,28 +595,29 @@
         .component-badge {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
             padding: 6px 12px;
-            background: rgba(0, 0, 0, 0.4);
-            border-radius: 20px;
-            font-size: 0.85rem;
+            background: var(--surface-light);
+            border-radius: 8px;
+            font-size: 0.8rem;
             color: var(--text-secondary);
             opacity: 0;
-            transform: scale(0.8);
+            transform: scale(0.9);
             transition: all 0.3s ease;
         }
 
         .component-badge.active {
             opacity: 1;
             transform: scale(1);
+            background: rgba(14, 165, 233, 0.15);
+            color: var(--primary);
         }
 
         /* Progress Bar */
         .progress-container {
             display: flex;
             justify-content: center;
-            gap: 15px;
-            margin-bottom: 30px;
+            gap: 20px;
+            margin-bottom: 32px;
             flex-wrap: wrap;
         }
 
@@ -645,98 +625,107 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
         }
 
         .progress-dot {
-            width: 50px;
-            height: 50px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
-            background: var(--surface);
-            border: 3px solid var(--text-secondary);
+            background: var(--bg-card);
+            border: 2px solid var(--surface-light);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 24px;
             transition: var(--transition);
-            opacity: 0.5;
+            opacity: 0.6;
+        }
+
+        .progress-dot .icon {
+            font-size: 20px;
+            color: var(--text-secondary);
         }
 
         .progress-dot.complete {
             background: var(--accent);
             border-color: var(--accent);
             opacity: 1;
-            animation: dotPop 0.5s ease-out;
         }
 
-        @keyframes dotPop {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.3); }
-            100% { transform: scale(1); }
+        .progress-dot.complete .icon {
+            color: white;
         }
 
         .progress-label {
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             color: var(--text-secondary);
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
         }
 
         /* Category Tabs */
         .category-tabs {
             display: flex;
-            gap: 10px;
+            gap: 12px;
             justify-content: center;
             flex-wrap: wrap;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
         .category-tab {
             display: flex;
             align-items: center;
             gap: 8px;
-            padding: 14px 20px;
-            background: var(--surface);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
+            padding: 12px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--surface-light);
+            border-radius: 10px;
             cursor: pointer;
             transition: var(--transition);
             font-family: 'Inter', sans-serif;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: var(--text-primary);
         }
 
         .category-tab:hover {
             border-color: var(--primary);
-            transform: translateY(-2px);
+            background: rgba(14, 165, 233, 0.05);
         }
 
         .category-tab.active {
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: var(--bg-dark);
-            border-color: transparent;
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .category-tab .icon {
+            font-size: 16px;
         }
 
         .category-counter {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             padding: 2px 8px;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+
+        .category-tab.active .category-counter {
+            background: rgba(255, 255, 255, 0.2);
         }
 
         /* Component Cards */
         .component-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 16px;
-            margin-bottom: 30px;
+            margin-bottom: 32px;
         }
 
         .component-card {
-            background: var(--surface);
-            border: 2px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
+            background: var(--bg-card);
+            border: 2px solid var(--surface-light);
+            border-radius: var(--border-radius);
             padding: 20px;
             cursor: pointer;
             transition: var(--transition);
@@ -744,25 +733,16 @@
             align-items: center;
             gap: 16px;
             position: relative;
-            backdrop-filter: blur(10px);
         }
 
         .component-card:hover {
             border-color: var(--primary);
-            transform: translateY(-4px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            background: rgba(14, 165, 233, 0.03);
         }
 
         .component-card.selected {
             border-color: var(--accent);
-            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 212, 255, 0.05));
-            animation: cardSelect 0.4s ease-out;
-        }
-
-        @keyframes cardSelect {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
+            background: rgba(34, 197, 94, 0.05);
         }
 
         .component-card.disabled {
@@ -771,14 +751,27 @@
         }
 
         .component-icon {
-            font-size: 36px;
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 255, 136, 0.1));
-            border-radius: 14px;
+            width: 56px;
+            height: 56px;
+            background: var(--surface-light);
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .component-icon .icon {
+            font-size: 24px;
+            color: var(--primary);
+        }
+
+        .component-card.selected .component-icon {
+            background: rgba(34, 197, 94, 0.15);
+        }
+
+        .component-card.selected .component-icon .icon {
+            color: var(--accent);
         }
 
         .component-info {
@@ -786,16 +779,42 @@
         }
 
         .component-info h4 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1rem;
+            font-size: 0.95rem;
+            font-weight: 600;
             margin-bottom: 4px;
             color: var(--text-primary);
         }
 
         .component-info p {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             color: var(--text-secondary);
             line-height: 1.4;
+        }
+
+        .check-indicator {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 24px;
+            height: 24px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s ease;
+        }
+
+        .check-indicator .icon {
+            font-size: 14px;
+            color: white;
+        }
+
+        .component-card.selected .check-indicator {
+            opacity: 1;
+            transform: scale(1);
         }
 
         /* Tooltip */
@@ -806,25 +825,23 @@
         .tooltip::after {
             content: attr(data-tooltip);
             position: absolute;
-            bottom: 100%;
+            bottom: calc(100% + 8px);
             left: 50%;
-            transform: translateX(-50%) translateY(-10px);
+            transform: translateX(-50%);
             background: var(--primary);
-            color: var(--bg-dark);
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-size: 0.8rem;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
             white-space: nowrap;
             opacity: 0;
             pointer-events: none;
-            transition: all 0.3s ease;
-            font-family: 'JetBrains Mono', monospace;
+            transition: all 0.2s ease;
             z-index: 100;
         }
 
         .tooltip:hover::after {
             opacity: 1;
-            transform: translateX(-50%) translateY(-5px);
         }
 
         /* Navigation Buttons */
@@ -832,29 +849,37 @@
             display: flex;
             justify-content: center;
             gap: 16px;
-            margin-top: 30px;
+            margin-top: 32px;
             flex-wrap: wrap;
         }
 
         .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             padding: 14px 28px;
-            border-radius: 12px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 600;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
             cursor: pointer;
             transition: var(--transition);
             border: none;
         }
 
+        .btn .icon {
+            font-size: 16px;
+        }
+
         .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: var(--bg-dark);
+            background: var(--primary);
+            color: white;
         }
 
         .btn-primary:hover:not(:disabled) {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
         }
 
         .btn-primary:disabled {
@@ -863,9 +888,9 @@
         }
 
         .btn-secondary {
-            background: var(--surface);
+            background: var(--bg-card);
             color: var(--text-primary);
-            border: 1px solid var(--text-secondary);
+            border: 1px solid var(--surface-light);
         }
 
         .btn-secondary:hover {
@@ -875,118 +900,96 @@
 
         /* AI Section */
         .ai-section {
-            background: linear-gradient(135deg, rgba(21, 27, 36, 0.8), rgba(30, 39, 50, 0.8));
-            border: 1px solid rgba(0, 255, 136, 0.2);
+            background: var(--bg-card);
+            border: 1px solid var(--surface-light);
             border-radius: var(--border-radius);
-            padding: 50px 30px;
-            margin-top: 50px;
-            backdrop-filter: blur(20px);
+            padding: 48px 32px;
+            margin-top: 48px;
         }
 
         .ai-header {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 32px;
         }
 
         .ai-badge {
             display: inline-block;
-            padding: 8px 20px;
-            background: rgba(0, 255, 136, 0.15);
-            border: 1px solid rgba(0, 255, 136, 0.4);
-            border-radius: 30px;
+            padding: 6px 16px;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 20px;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
+            font-size: 0.7rem;
             color: var(--accent);
-            margin-bottom: 16px;
+            margin-bottom: 12px;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
         }
 
         .ai-header h2 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 2.2rem;
-            margin-bottom: 12px;
-            background: linear-gradient(135deg, var(--accent), var(--primary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
         }
 
         .ai-header p {
             color: var(--text-secondary);
-            font-size: 1.1rem;
-            max-width: 650px;
+            font-size: 0.95rem;
+            max-width: 600px;
             margin: 0 auto;
-            line-height: 1.7;
+            line-height: 1.6;
         }
 
         .ai-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 24px;
         }
 
         .ai-card {
-            background: rgba(21, 27, 36, 0.8);
-            border: 1px solid rgba(0, 255, 136, 0.2);
-            border-radius: 20px;
-            padding: 28px;
-            transition: var(--transition);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .ai-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, var(--accent), var(--primary));
-            transform: scaleX(0);
-            transform-origin: left;
+            background: var(--surface-light);
+            border-radius: 12px;
+            padding: 24px;
             transition: var(--transition);
         }
 
         .ai-card:hover {
-            border-color: rgba(0, 255, 136, 0.5);
-            transform: translateY(-6px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .ai-card:hover::before {
-            transform: scaleX(1);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
         }
 
         .ai-card-icon {
-            width: 60px;
-            height: 60px;
+            width: 48px;
+            height: 48px;
             background: linear-gradient(135deg, var(--accent), var(--primary));
-            border-radius: 16px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 20px;
-            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .ai-card-icon .icon {
+            font-size: 22px;
+            color: white;
         }
 
         .ai-card h4 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.1rem;
-            margin-bottom: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 8px;
         }
 
         .ai-card p {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: var(--text-secondary);
-            line-height: 1.6;
+            line-height: 1.5;
         }
 
         /* Results Section */
         .results-container {
             text-align: center;
-            max-width: 900px;
+            max-width: 800px;
             margin: 0 auto;
         }
 
@@ -995,10 +998,10 @@
         }
 
         .score-circle {
-            width: 200px;
-            height: 200px;
+            width: 180px;
+            height: 180px;
             border-radius: 50%;
-            background: var(--surface);
+            background: var(--bg-card);
             border: 4px solid var(--primary);
             display: flex;
             flex-direction: column;
@@ -1006,57 +1009,46 @@
             justify-content: center;
             margin: 0 auto;
             position: relative;
-            box-shadow: 0 0 60px rgba(0, 212, 255, 0.3);
-            animation: score-pulse 2s infinite;
-        }
-
-        @keyframes score-pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.03); }
         }
 
         .score-circle.high-score {
             border-color: var(--accent);
-            box-shadow: 0 0 80px rgba(0, 255, 136, 0.4);
         }
 
         .score-circle.medium-score {
             border-color: var(--warning);
-            box-shadow: 0 0 80px rgba(255, 217, 61, 0.4);
         }
 
         .score-circle.low-score {
             border-color: var(--error);
-            box-shadow: 0 0 80px rgba(255, 71, 87, 0.4);
         }
 
         .score-value {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 3.5rem;
-            font-weight: 900;
+            font-size: 3rem;
+            font-weight: 700;
             line-height: 1;
+            color: var(--text-primary);
         }
 
         .score-label {
-            font-size: 0.85rem;
+            font-size: 0.75rem;
             color: var(--text-secondary);
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
             margin-top: 8px;
         }
 
         .feedback-card {
-            background: var(--surface);
+            background: var(--bg-card);
             border-radius: var(--border-radius);
-            padding: 32px;
-            margin-bottom: 30px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(20px);
+            padding: 28px;
+            margin-bottom: 32px;
+            border: 1px solid var(--surface-light);
+            text-align: left;
         }
 
         .feedback-card h3 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.5rem;
+            font-size: 1.2rem;
             margin-bottom: 12px;
         }
 
@@ -1066,70 +1058,150 @@
 
         .feedback-card p {
             color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Ideal Robot Reference Section */
+        .ideal-robot-section {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(34, 197, 94, 0.05));
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            border-radius: var(--border-radius);
+            padding: 28px;
+            margin-bottom: 32px;
+            text-align: left;
+        }
+
+        .ideal-robot-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .ideal-robot-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ideal-robot-icon .icon {
+            font-size: 18px;
+            color: white;
+        }
+
+        .ideal-robot-header h3 {
             font-size: 1rem;
-            line-height: 1.7;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .ideal-robot-content {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .ideal-robot-image {
+            width: 200px;
+            height: 150px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: var(--surface-light);
+        }
+
+        .ideal-robot-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .ideal-robot-info {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .ideal-robot-info h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .ideal-robot-info p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
         }
 
         /* Robot Showcase */
         .robot-showcase {
-            margin: 30px 0;
+            margin: 24px 0;
         }
 
         .robot-image-wrapper {
             position: relative;
-            border-radius: 20px;
+            border-radius: 16px;
             overflow: hidden;
             margin-bottom: 20px;
-            background: linear-gradient(135deg, var(--surface-light), var(--surface));
-            padding: 40px;
+            background: var(--bg-card);
+            padding: 32px;
+            border: 1px solid var(--surface-light);
         }
 
         .robot-emoji {
-            font-size: 120px;
+            font-size: 100px;
             text-align: center;
-            animation: robot-float 3s ease-in-out infinite;
         }
 
-        @keyframes robot-float {
-            0%, 100% { transform: translateY(0) rotate(-3deg); }
-            50% { transform: translateY(-20px) rotate(3deg); }
+        .robot-emoji .icon {
+            font-size: 100px;
+            color: var(--primary);
         }
 
         .robot-badge {
             position: absolute;
             top: 16px;
             left: 16px;
-            padding: 8px 16px;
-            background: rgba(0, 0, 0, 0.8);
-            border-radius: 25px;
+            padding: 6px 14px;
+            background: var(--primary);
+            border-radius: 20px;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            color: var(--primary);
+            font-size: 0.7rem;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .robot-caption {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: var(--text-secondary);
-            padding: 14px 20px;
-            background: var(--surface);
-            border-radius: 12px;
+            padding: 12px 16px;
+            background: var(--bg-card);
+            border-radius: 10px;
             display: inline-block;
         }
 
         /* Breakdown */
         .breakdown-card {
-            background: var(--surface);
+            background: var(--bg-card);
             border-radius: var(--border-radius);
-            padding: 28px;
-            margin-bottom: 30px;
+            padding: 24px;
+            margin-bottom: 32px;
             text-align: left;
-            backdrop-filter: blur(20px);
+            border: 1px solid var(--surface-light);
         }
 
         .breakdown-card h3 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.2rem;
+            font-size: 1rem;
+            font-weight: 600;
             margin-bottom: 20px;
             text-align: center;
         }
@@ -1138,8 +1210,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 14px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 0;
+            border-bottom: 1px solid var(--surface-light);
         }
 
         .breakdown-item:last-child { border-bottom: none; }
@@ -1147,41 +1219,192 @@
         .breakdown-left {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
         }
 
         .breakdown-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
         }
 
-        .breakdown-icon.correct { background: rgba(0, 255, 136, 0.2); }
-        .breakdown-icon.incorrect { background: rgba(255, 71, 87, 0.2); }
+        .breakdown-icon .icon {
+            font-size: 16px;
+        }
+
+        .breakdown-icon.correct { background: rgba(34, 197, 94, 0.15); }
+        .breakdown-icon.correct .icon { color: var(--accent); }
+        .breakdown-icon.incorrect { background: rgba(239, 68, 68, 0.15); }
+        .breakdown-icon.incorrect .icon { color: var(--error); }
 
         .breakdown-category {
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             color: var(--text-secondary);
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
         }
 
         .breakdown-component {
-            font-weight: 600;
+            font-size: 0.85rem;
+            font-weight: 500;
         }
 
         .breakdown-points {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 1rem;
-            font-weight: 700;
+            font-size: 0.9rem;
+            font-weight: 600;
         }
 
         .breakdown-points.correct { color: var(--accent); }
         .breakdown-points.incorrect { color: var(--error); }
+
+        /* Share Section */
+        .share-section {
+            margin: 24px 0;
+        }
+
+        .share-btn {
+            background: #1DA1F2;
+            border: none;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .share-btn:hover {
+            background: #0d8ecf;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(29, 161, 242, 0.3);
+        }
+
+        .share-btn .icon {
+            font-size: 16px;
+        }
+
+        /* Tutorial Overlay */
+        .tutorial-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .tutorial-overlay.active {
+            display: flex;
+        }
+
+        .tutorial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--surface-light);
+            border-radius: 20px;
+            max-width: 480px;
+            width: 90%;
+            padding: 36px;
+            text-align: center;
+            animation: tutorialPop 0.4s ease-out;
+        }
+
+        @keyframes tutorialPop {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .tutorial-icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .tutorial-icon .icon {
+            font-size: 36px;
+            color: white;
+        }
+
+        .tutorial-card h2 {
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .tutorial-card p {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .tutorial-steps {
+            text-align: left;
+            margin: 16px 0;
+        }
+
+        .tutorial-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            margin-bottom: 8px;
+            background: var(--surface-light);
+            border-radius: 10px;
+        }
+
+        .tutorial-step-num {
+            width: 28px;
+            height: 28px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: white;
+        }
+
+        .tutorial-step span {
+            font-size: 0.9rem;
+        }
+
+        .tutorial-btn {
+            background: var(--primary);
+            border: none;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 8px;
+        }
+
+        .tutorial-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.02);
+        }
 
         /* Confetti */
         .confetti-container {
@@ -1197,8 +1420,8 @@
 
         .confetti {
             position: absolute;
-            width: 10px;
-            height: 10px;
+            width: 8px;
+            height: 8px;
             animation: confetti-fall 3s ease-out forwards;
         }
 
@@ -1213,70 +1436,49 @@
             }
         }
 
-        /* Share Section */
-        .share-section {
-            margin: 30px 0;
-        }
-
-        .share-btn {
-            background: linear-gradient(135deg, #1DA1F2, #0d8ecf);
-            border: none;
-            color: white;
-            padding: 14px 28px;
-            border-radius: 12px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: var(--transition);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .share-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(29, 161, 242, 0.4);
-        }
-
         /* Responsive */
         @media (max-width: 768px) {
-            .container { padding: 40px 16px; }
-            .header h1 { font-size: 2rem; }
+            .container { padding: 60px 16px; }
+            .header h1 { font-size: 1.75rem; }
             .mission-grid { grid-template-columns: 1fr; }
             .robot-preview-panel { flex-direction: column; text-align: center; }
-            .score-circle { width: 160px; height: 160px; }
+            .score-circle { width: 150px; height: 150px; }
             .score-value { font-size: 2.5rem; }
             .btn { padding: 12px 20px; font-size: 0.85rem; }
-            .robot-emoji { font-size: 80px; }
+            .ideal-robot-content { flex-direction: column; }
+            .ideal-robot-image { width: 100%; height: 180px; }
+            .hint-content { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
     <!-- Theme Toggle -->
     <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
-        🌙
+        <span class="icon"><i class="bi bi-moon-fill"></i></span>
     </button>
 
     <!-- Sound Toggle -->
     <button class="sound-toggle" id="sound-toggle" onclick="toggleSound()" title="Toggle Sound">
-        🔊
+        <span class="icon"><i class="bi bi-volume-up-fill"></i></span>
     </button>
 
     <!-- Volume Control -->
     <div class="volume-control">
-        <span class="vol-icon">🔈</span>
+        <span class="icon"><i class="bi bi-volume-mute-fill"></i></span>
         <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="50" oninput="setVolume(this.value)">
-        <span class="vol-icon">🔊</span>
+        <span class="icon"><i class="bi bi-volume-up-fill"></i></span>
     </div>
 
     <!-- Tutorial Overlay -->
     <div class="tutorial-overlay" id="tutorial-overlay">
         <div class="tutorial-card">
-            <div class="tutorial-icon" id="tutorial-icon">🤖</div>
-            <h2 id="tutorial-title">Welcome, Commander!</h2>
+            <div class="tutorial-icon" id="tutorial-icon">
+                <span class="icon"><i class="bi bi-robot"></i></span>
+            </div>
+            <h2 id="tutorial-title">Welcome, Commander</h2>
             <p id="tutorial-text">Design robots for extreme environments</p>
             <div class="tutorial-steps" id="tutorial-steps"></div>
-            <button class="tutorial-btn" onclick="nextTutorialStep()" id="tutorial-btn">Let's Go!</button>
+            <button class="tutorial-btn" onclick="nextTutorialStep()" id="tutorial-btn">Let's Go</button>
         </div>
     </div>
 
@@ -1295,8 +1497,11 @@
     <div class="container">
         <!-- Header -->
         <header class="header">
-            <div class="header-badge">Mission Control Active</div>
-            <h1>ROBOT COMMAND CENTER</h1>
+            <div class="header-badge">
+                <span class="status-dot"></span>
+                <span>Mission Control Active</span>
+            </div>
+            <h1>Robot Command Center</h1>
             <p>Design and deploy autonomous robots for humanity's most extreme environments. Make critical engineering decisions backed by real-world robotics science.</p>
         </header>
 
@@ -1318,22 +1523,39 @@
                 <h2>Configure Your Robot</h2>
                 <p>Select components optimized for your mission environment</p>
                 <div class="mission-indicator">
-                    <div class="mission-indicator-icon" id="mission-icon">🤖</div>
+                    <div class="mission-indicator-icon" id="mission-icon">
+                        <span class="icon"><i class="bi bi-robot"></i></span>
+                    </div>
                     <div class="mission-indicator-name" id="current-mission-name">Mission</div>
+                </div>
+            </div>
+
+            <!-- Mission Hint Panel -->
+            <div class="mission-hint-panel" id="mission-hint-panel">
+                <div class="hint-header">
+                    <div class="hint-icon">
+                        <span class="icon"><i class="bi bi-lightbulb-fill"></i></span>
+                    </div>
+                    <span class="hint-title">Mission Intelligence Briefing</span>
+                </div>
+                <div class="hint-content" id="hint-content">
+                    <!-- Dynamic hint content -->
                 </div>
             </div>
 
             <!-- Robot Preview Panel -->
             <div class="robot-preview-panel">
-                <div class="robot-preview-visual" id="robot-preview-visual">🤖</div>
+                <div class="robot-preview-visual" id="robot-preview-visual">
+                    <span class="icon"><i class="bi bi-robot"></i></span>
+                </div>
                 <div class="robot-preview-info">
                     <h4>Your Robot Configuration</h4>
                     <div class="robot-components-preview" id="robot-components-preview">
-                        <span class="component-badge" id="badge-s1">Sensor 1: —</span>
-                        <span class="component-badge" id="badge-s2">Sensor 2: —</span>
-                        <span class="component-badge" id="badge-loc">Move: —</span>
-                        <span class="component-badge" id="badge-pow">Power: —</span>
-                        <span class="component-badge" id="badge-arm">Armor: —</span>
+                        <span class="component-badge" id="badge-s1">S1: --</span>
+                        <span class="component-badge" id="badge-s2">S2: --</span>
+                        <span class="component-badge" id="badge-loc">Move: --</span>
+                        <span class="component-badge" id="badge-pow">Power: --</span>
+                        <span class="component-badge" id="badge-arm">Armor: --</span>
                     </div>
                 </div>
             </div>
@@ -1341,23 +1563,33 @@
             <!-- Progress Bar -->
             <div class="progress-container">
                 <div class="progress-segment">
-                    <div class="progress-dot" id="dot-s1">👁️</div>
+                    <div class="progress-dot" id="dot-s1">
+                        <span class="icon"><i class="bi bi-radar"></i></span>
+                    </div>
                     <span class="progress-label">Sensor 1</span>
                 </div>
                 <div class="progress-segment">
-                    <div class="progress-dot" id="dot-s2">👁️</div>
+                    <div class="progress-dot" id="dot-s2">
+                        <span class="icon"><i class="bi bi-radar"></i></span>
+                    </div>
                     <span class="progress-label">Sensor 2</span>
                 </div>
                 <div class="progress-segment">
-                    <div class="progress-dot" id="dot-loc">🦶</div>
+                    <div class="progress-dot" id="dot-loc">
+                        <span class="icon"><i class="bi bi-speedometer2"></i></span>
+                    </div>
                     <span class="progress-label">Move</span>
                 </div>
                 <div class="progress-segment">
-                    <div class="progress-dot" id="dot-pow">⚡</div>
+                    <div class="progress-dot" id="dot-pow">
+                        <span class="icon"><i class="bi bi-battery-charging"></i></span>
+                    </div>
                     <span class="progress-label">Power</span>
                 </div>
                 <div class="progress-segment">
-                    <div class="progress-dot" id="dot-arm">🛡️</div>
+                    <div class="progress-dot" id="dot-arm">
+                        <span class="icon"><i class="bi bi-shield-fill"></i></span>
+                    </div>
                     <span class="progress-label">Armor</span>
                 </div>
             </div>
@@ -1365,19 +1597,23 @@
             <!-- Category Tabs -->
             <div class="category-tabs">
                 <button class="category-tab active" onclick="showCategory('sensors')">
-                    👁️ <span>Sensors</span>
+                    <span class="icon"><i class="bi bi-radar"></i></span>
+                    <span>Sensors</span>
                     <span class="category-counter" id="sensor-counter">0/2</span>
                 </button>
                 <button class="category-tab" onclick="showCategory('locomotion')">
-                    🦶 <span>Locomotion</span>
+                    <span class="icon"><i class="bi bi-speedometer2"></i></span>
+                    <span>Locomotion</span>
                     <span class="category-counter" id="locomotion-counter">0/1</span>
                 </button>
                 <button class="category-tab" onclick="showCategory('power')">
-                    ⚡ <span>Power</span>
+                    <span class="icon"><i class="bi bi-battery-charging"></i></span>
+                    <span>Power</span>
                     <span class="category-counter" id="power-counter">0/1</span>
                 </button>
                 <button class="category-tab" onclick="showCategory('armor')">
-                    🛡️ <span>Armor</span>
+                    <span class="icon"><i class="bi bi-shield-fill"></i></span>
+                    <span>Armor</span>
                     <span class="category-counter" id="armor-counter">0/1</span>
                 </button>
             </div>
@@ -1401,9 +1637,13 @@
 
             <!-- Navigation -->
             <div class="nav-buttons">
-                <button class="btn btn-secondary" onclick="goToMissions()">← Back</button>
+                <button class="btn btn-secondary" onclick="goToMissions()">
+                    <span class="icon"><i class="bi bi-arrow-left"></i></span>
+                    <span>Back</span>
+                </button>
                 <button class="btn btn-primary" id="submit-btn" onclick="submitDesign()" disabled>
-                    Deploy Robot 🚀
+                    <span>Deploy Robot</span>
+                    <span class="icon"><i class="bi bi-rocket-takeoff-fill"></i></span>
                 </button>
             </div>
 
@@ -1417,25 +1657,33 @@
 
                 <div class="ai-grid">
                     <div class="ai-card">
-                        <div class="ai-card-icon">🧠</div>
+                        <div class="ai-card-icon">
+                            <span class="icon"><i class="bi bi-brain"></i></span>
+                        </div>
                         <h4>Autonomous Navigation</h4>
                         <p>AI-powered path planning allows robots to navigate complex terrain independently.</p>
                     </div>
 
                     <div class="ai-card">
-                        <div class="ai-card-icon">👁️</div>
+                        <div class="ai-card-icon">
+                            <span class="icon"><i class="bi bi-eye"></i></span>
+                        </div>
                         <h4>Computer Vision</h4>
                         <p>Deep learning models identify terrain features, geological samples, and potential hazards.</p>
                     </div>
 
                     <div class="ai-card">
-                        <div class="ai-card-icon">🔄</div>
+                        <div class="ai-card-icon">
+                            <span class="icon"><i class="bi bi-diagram-3"></i></span>
+                        </div>
                         <h4>Sensor Fusion</h4>
                         <p>AI algorithms combine data from multiple sensors to create comprehensive environmental models.</p>
                     </div>
 
                     <div class="ai-card">
-                        <div class="ai-card-icon">⚙️</div>
+                        <div class="ai-card-icon">
+                            <span class="icon"><i class="bi bi-gear-wide-connected"></i></span>
+                        </div>
                         <h4>Predictive Maintenance</h4>
                         <p>Machine learning predicts component failures before they happen to extend mission duration.</p>
                     </div>
@@ -1446,7 +1694,10 @@
         <!-- Phase 3: Results -->
         <section id="phase-results" class="phase">
             <div class="results-container">
-                <h2 style="font-family: 'Orbitron', sans-serif; font-size: 2rem; margin-bottom: 30px;">Mission Complete!</h2>
+                <div class="section-title">
+                    <h2>Mission Complete</h2>
+                    <p>Your robot design has been evaluated</p>
+                </div>
 
                 <div class="score-display">
                     <div class="score-circle" id="score-circle">
@@ -1456,13 +1707,34 @@
                 </div>
 
                 <div class="feedback-card" id="feedback-card">
-                    <h3 id="feedback-title">Analyzing Design...</h3>
+                    <h3 id="feedback-title">Analyzing Design</h3>
                     <p id="feedback-text">Please wait while we evaluate your robot configuration.</p>
+                </div>
+
+                <!-- Ideal Robot Reference Section -->
+                <div class="ideal-robot-section" id="ideal-robot-section">
+                    <div class="ideal-robot-header">
+                        <div class="ideal-robot-icon">
+                            <span class="icon"><i class="bi bi-pin-angle-fill"></i></span>
+                        </div>
+                        <h3>The ideal robot for this mission should look like this</h3>
+                    </div>
+                    <div class="ideal-robot-content">
+                        <div class="ideal-robot-image" id="ideal-robot-image">
+                            <!-- Dynamic robot image -->
+                        </div>
+                        <div class="ideal-robot-info" id="ideal-robot-info">
+                            <h4 id="ideal-robot-name">Reference Design</h4>
+                            <p id="ideal-robot-desc">Loading...</p>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="robot-showcase">
                     <div class="robot-image-wrapper">
-                        <div class="robot-emoji" id="robot-emoji">🤖</div>
+                        <div class="robot-emoji" id="robot-emoji">
+                            <span class="icon"><i class="bi bi-robot"></i></span>
+                        </div>
                         <span class="robot-badge" id="robot-badge">REFERENCE ROBOT</span>
                     </div>
                     <p class="robot-caption" id="robot-caption"></p>
@@ -1476,13 +1748,20 @@
                 <!-- Share Section -->
                 <div class="share-section">
                     <button class="share-btn" onclick="shareScore()">
-                        📤 Share Your Score
+                        <span class="icon"><i class="bi bi-share-fill"></i></span>
+                        <span>Share Your Score</span>
                     </button>
                 </div>
 
                 <div class="nav-buttons">
-                    <button class="btn btn-secondary" onclick="goToSelection()">🔄 Try Again</button>
-                    <button class="btn btn-primary" onclick="goToMissions()">New Mission 🚀</button>
+                    <button class="btn btn-secondary" onclick="goToSelection()">
+                        <span class="icon"><i class="bi bi-arrow-repeat"></i></span>
+                        <span>Try Again</span>
+                    </button>
+                    <button class="btn btn-primary" onclick="goToMissions()">
+                        <span>New Mission</span>
+                        <span class="icon"><i class="bi bi-rocket-takeoff-fill"></i></span>
+                    </button>
                 </div>
             </div>
         </section>
@@ -1492,50 +1771,56 @@
         // Mission Data with 6 missions
         const missions = {
             volcano: {
+                missionImage: "pics/mission volcano research.webp",
                 name: "Volcanic Research",
-                emoji: "🌋",
+                icon: "bi-lightning-charge-fill",
                 video: "https://cdn.pixabay.com/video/2020/08/30/48596-454825141_large.mp4",
-                robotEmoji: "🔥🤖",
+                robotIcon: "bi-fire",
                 difficulty: "hard",
                 correct: { sensors: ["thermal", "lidar"], locomotion: "tracks", power: "rtg", armor: "titanium" }
             },
             space: {
+                missionImage: "pics/mission deep space.jpg",
                 name: "Deep Space Station",
-                emoji: "🚀",
+                icon: "bi-stars",
                 video: "https://cdn.pixabay.com/video/2023/04/25/160402-821086414_large.mp4",
-                robotEmoji: "🛸🤖",
+                robotIcon: "bi-sun",
                 difficulty: "hard",
                 correct: { sensors: ["lidar", "imu"], locomotion: "thrusters", power: "solar", armor: "carbon" }
             },
             ocean: {
+                missionImage: "pics/mission ocean abyss.jfif",
                 name: "Ocean Abyss",
-                emoji: "🌊",
+                icon: "bi-water",
                 video: "https://cdn.pixabay.com/video/2020/04/30/37712-414754673_large.mp4",
-                robotEmoji: "🤖🌊",
+                robotIcon: "bi-droplet-fill",
                 difficulty: "hard",
                 correct: { sensors: ["sonar", "thermal"], locomotion: "thrusters", power: "rtg", armor: "rcc" }
             },
             arctic: {
+                missionImage:"pics/mission arctic resarch.jfif",
                 name: "Arctic Research",
-                emoji: "❄️",
+                icon: "bi-snow",
                 video: "https://cdn.pixabay.com/video/2020/03/03/33193-396036986_large.mp4",
-                robotEmoji: "🤖❄️",
+                robotIcon: "bi-snow2",
                 difficulty: "medium",
                 correct: { sensors: ["thermal", "lidar"], locomotion: "tracks", power: "battery", armor: "titanium" }
             },
             desert: {
+                missionImage:"pics/mission desert expedition.webp",
                 name: "Desert Expedition",
-                emoji: "🏜️",
+                icon: "bi-sun-fill",
                 video: "https://cdn.pixabay.com/video/2021/10/22/92837-638016606_large.mp4",
-                robotEmoji: "🏜️🤖",
+                robotIcon: "bi-circle-half",
                 difficulty: "medium",
                 correct: { sensors: ["lidar", "thermal"], locomotion: "wheels", power: "solar", armor: "carbon" }
             },
             jungle: {
+                missionImage:"pics/mission amazon rainforest.jpg",
                 name: "Amazon Rainforest",
-                emoji: "🌿",
+                icon: "bi-tree-fill",
                 video: "https://cdn.pixabay.com/video/2023/01/26/148042-793525159_large.mp4",
-                robotEmoji: "🦎🤖",
+                robotIcon: "bi-flower1",
                 difficulty: "medium",
                 correct: { sensors: ["thermal", "lidar"], locomotion: "legs", power: "battery", armor: "carbon" }
             }
@@ -1551,32 +1836,106 @@
             jungle: "Map unexplored jungle territories and study biodiversity in dense forests."
         };
 
+        // Mission Hints - Detailed guidance for each mission
+        const missionHints = {
+            volcano: {
+                location: "Active volcanic regions and geological hot spots",
+                conditions: "Extreme heat exceeding 800°C, toxic volcanic gases, unstable terrain with lava flows, abrasive ash particles, and potential sudden eruptions",
+                requirements: "Thermal imaging for detecting heat sources, rugged tracks for uneven volcanic terrain, nuclear RTG power for remote operations, titanium armor for heat and impact resistance",
+                formGuidance: "Thermal cameras detect lava tubes and magma chambers. Tracks provide stability on ash and rocky surfaces. Nuclear power works where solar is blocked by smoke. Titanium withstands extreme heat and flying debris."
+            },
+            space: {
+                location: "Orbital stations and deep space environments",
+                conditions: "Zero gravity with microgravity fluctuations, intense cosmic radiation, extreme temperature variations from -150°C to +120°C, vacuum environment, and debris hazards",
+                requirements: "LiDAR for precise 3D mapping in zero-G, IMU for orientation and attitude control, thrusters for microgravity propulsion, solar panels for sustained energy, carbon fiber for radiation shielding and lightweight protection",
+                formGuidance: "IMU sensors are essential for maintaining orientation without gravity. Thrusters replace wheels or tracks in zero-G. Solar panels provide unlimited power in space. Carbon fiber protects from radiation while minimizing weight."
+            },
+            ocean: {
+                location: "Deep ocean trenches and underwater cave systems",
+                conditions: "Crushing pressure exceeding 1,100 bar at depth, complete darkness, strong ocean currents, corrosive saltwater, and limited communication range",
+                requirements: "Sonar for underwater navigation and mapping, thrusters for precise underwater movement, nuclear RTG for extended deep missions, RCC composite armor for pressure resistance",
+                formGuidance: "Sonar works where light cannot penetrate. Thrusters provide maneuverability in currents. Nuclear power is essential where solar cannot reach. RCC composite withstands the crushing pressure of the deep ocean."
+            },
+            arctic: {
+                location: "Polar ice sheets and arctic research stations",
+                conditions: "Temperatures reaching -60°C, blizzard conditions with whiteout visibility, ice crevasses and uneven snow terrain, limited daylight during winter months",
+                requirements: "Thermal imaging for detecting heat signatures through snow, rugged tracks for ice and snow traversal, battery power for cold environments, titanium armor for extreme cold and impact resistance",
+                formGuidance: "Thermal cameras detect wildlife and geological features under snow. Tracks provide traction on ice. Batteries work well in cold climates. Titanium remains durable at extreme cold temperatures."
+            },
+            desert: {
+                location: "Arid desert regions and sand dune environments",
+                conditions: "Extreme heat up to 50°C, sandstorms with abrasive particles, shifting sand dunes, limited water resources, and intense solar radiation",
+                requirements: "LiDAR for terrain mapping through sand, wheels for efficient movement on flat sand, solar panels for abundant desert energy, carbon fiber for lightweight heat reflection",
+                formGuidance: "LiDAR penetrates sandstorms for navigation. Wheels are most energy-efficient on flat desert terrain. Solar panels thrive with abundant desert sunlight. Carbon fiber reflects heat and keeps the robot cool."
+            },
+            jungle: {
+                location: "Dense tropical rainforest and overgrown terrain",
+                conditions: "Dense vegetation blocking paths, high humidity causing corrosion, uneven terrain with roots and mud, abundant wildlife, and limited visibility",
+                requirements: "Thermal cameras for detecting animals and finding paths, multi-legged systems for navigating obstacles, battery power for quiet operation, carbon fiber for flexible protection against vegetation",
+                formGuidance: "Thermal imaging spots animals and human-made structures through dense foliage. Legs adapt to uneven terrain with roots and rocks. Batteries provide quiet operation that won't disturb wildlife. Carbon fiber flexes without breaking."
+            }
+        };
+
         // Components Data with tooltips
         const components = {
             sensors: [
-                { id: "sonar", name: "Sonar", desc: "Sound navigation for underwater detection", emoji: "📡", tooltip: "Perfect for underwater mapping" },
-                { id: "lidar", name: "LiDAR", desc: "Laser 3D terrain mapping and obstacle detection", emoji: "📡", tooltip: "Maps terrain in any conditions" },
-                { id: "thermal", name: "Thermal Camera", desc: "Infrared imaging for heat signatures", emoji: "🌡️", tooltip: "Detects heat sources and wildlife" },
-                { id: "imu", name: "IMU", desc: "Inertial measurement for orientation control", emoji: "🎯", tooltip: "Essential for zero-G navigation" },
-                { id: "ultrasonic", name: "Ultrasonic", desc: "Proximity sensors for collision avoidance", emoji: "🔊", tooltip: "Short-range obstacle detection" }
+                { id: "sonar", name: "Sonar", desc: "Sound navigation for underwater detection", icon: "bi-broadcast", tooltip: "Perfect for underwater mapping" },
+                { id: "lidar", name: "LiDAR", desc: "Laser 3D terrain mapping and obstacle detection", icon: "bi-radar", tooltip: "Maps terrain in any conditions" },
+                { id: "thermal", name: "Thermal Camera", desc: "Infrared imaging for heat signatures", icon: "bi-thermometer-half", tooltip: "Detects heat sources and wildlife" },
+                { id: "imu", name: "IMU", desc: "Inertial measurement for orientation control", icon: "bi-compass", tooltip: "Essential for zero-G navigation" },
+                { id: "ultrasonic", name: "Ultrasonic", desc: "Proximity sensors for collision avoidance", icon: "bi-soundwave", tooltip: "Short-range obstacle detection" }
             ],
             locomotion: [
-                { id: "wheels", name: "Wheel System", desc: "Efficient for flat, rocky terrain", emoji: "⚙️", tooltip: "Best for smooth desert terrain" },
-                { id: "tracks", name: "Track System", desc: "Maximum traction on rough surfaces", emoji: "🛞", tooltip: "Handles volcanic ash & snow" },
-                { id: "thrusters", name: "Thruster Array", desc: "Precision propulsion for underwater or zero-G", emoji: "🚀", tooltip: "Zero-G & underwater movement" },
-                { id: "legs", name: "Leg Mechanism", desc: "Adaptive locomotion for jungle terrain", emoji: "🦵", tooltip: "Navigates uneven terrain" }
+                { id: "wheels", name: "Wheel System", desc: "Efficient for flat, rocky terrain", icon: "bi-circle", tooltip: "Best for smooth desert terrain" },
+                { id: "tracks", name: "Track System", desc: "Maximum traction on rough surfaces", icon: "bi-distribute-vertical", tooltip: "Handles volcanic ash and snow" },
+                { id: "thrusters", name: "Thruster Array", desc: "Precision propulsion for underwater or zero-G", icon: "bi-rocket-takeoff", tooltip: "Zero-G and underwater movement" },
+                { id: "legs", name: "Leg Mechanism", desc: "Adaptive locomotion for jungle terrain", icon: "bi-wifi", tooltip: "Navigates uneven terrain" }
             ],
             power: [
-                { id: "battery", name: "Li-ion Battery", desc: "High-capacity energy storage", emoji: "🔋", tooltip: "Lightweight for jungle/arctic" },
-                { id: "rtg", name: "Nuclear RTG", desc: "Radioisotope generator for remote power", emoji: "☢️", tooltip: "Works where sun can't reach" },
-                { id: "solar", name: "Solar Panels", desc: "Photovoltaic arrays for sustained power", emoji: "☀️", tooltip: "Unlimited power in space/desert" },
-                { id: "tethered", name: "Tethered Cable", desc: "Direct power from surface station", emoji: "🔌", tooltip: "Limited but unlimited power" }
+                { id: "battery", name: "Li-ion Battery", desc: "High-capacity energy storage", icon: "bi-battery-full", tooltip: "Lightweight for jungle/arctic" },
+                { id: "rtg", name: "Nuclear RTG", desc: "Radioisotope generator for remote power", icon: "bi-nuclear", tooltip: "Works where sun cannot reach" },
+                { id: "solar", name: "Solar Panels", desc: "Photovoltaic arrays for sustained power", icon: "bi-solar", tooltip: "Unlimited power in space/desert" },
+                { id: "tethered", name: "Tethered Cable", desc: "Direct power from surface station", icon: "bi-plug", tooltip: "Limited but unlimited power" }
             ],
             armor: [
-                { id: "titanium", name: "Titanium Alloy", desc: "Extreme heat and impact resistant", emoji: "🛡️", tooltip: "Withstands extreme conditions" },
-                { id: "carbon", name: "Carbon Fiber", desc: "Lightweight flexible protection", emoji: "🧪", tooltip: "Adapts to varied environments" },
-                { id: "rcc", name: "RCC Composite", desc: "Reinforced carbon-carbon for pressure", emoji: "⚫", tooltip: "Handles crushing pressure" }
+                { id: "titanium", name: "Titanium Alloy", desc: "Extreme heat and impact resistant", icon: "bi-shield-fill", tooltip: "Withstands extreme conditions" },
+                { id: "carbon", name: "Carbon Fiber", desc: "Lightweight flexible protection", icon: "bi-hexagon", tooltip: "Adapts to varied environments" },
+                { id: "rcc", name: "RCC Composite", desc: "Reinforced carbon-carbon for pressure", icon: "bi-circle-fill", tooltip: "Handles crushing pressure" }
             ]
+        };
+
+        // Ideal Robot Reference Data
+        const idealRobots = {
+            volcano: {
+                name: "Volcanic Explorer Platform",
+                image: "pics/Volcanic Research.jpg",
+                description: "This thermal-resistant tracked vehicle features titanium armor plating, dual thermal and LiDAR sensors for navigating dangerous terrain, powered by a compact nuclear RTG system designed for continuous operation in extreme heat environments."
+            },
+            space: {
+                name: "Orbital Maintenance Unit",
+                image: "pics/deep space station.jpg",
+                description: "A thruster-propelled robot with IMU and LiDAR for precise zero-G maneuvering. Carbon fiber construction provides radiation shielding while keeping mass minimal. Solar arrays ensure continuous power generation in orbit."
+            },
+            ocean: {
+                name: "Deep Submergence Vehicle",
+                image: "pics/ocean abyss.jfif",
+                description: "Built to withstand crushing ocean pressures with RCC composite hull. Sonar and thermal sensors enable navigation in complete darkness. Thrusters provide precise control in strong currents, powered by nuclear RTG for unlimited depth."
+            },
+            arctic: {
+                name: "Polar Research Rover",
+                image: "pics/arctic research.jfif",
+                description: "A rugged tracked vehicle with titanium armor rated for extreme cold. Thermal and LiDAR sensors map ice formations and detect wildlife. High-capacity batteries perform reliably in sub-zero temperatures."
+            },
+            desert: {
+                name: "Desert Traversal System",
+                image: "pics/desert expidition.jpg",
+                description: "An energy-efficient wheeled platform with large solar arrays for desert power generation. LiDAR and thermal cameras navigate sandstorms and map terrain. Carbon fiber body reflects heat and reduces cooling needs."
+            },
+            jungle: {
+                name: "Rainforest Survey Bot",
+                image: "pics/amazon rainforest.jpeg",
+                description: "A multi-legged adaptive robot with carbon fiber frame that navigates dense vegetation. Thermal cameras detect wildlife through foliage. Battery power provides quiet operation for undisturbed wildlife observation."
+            }
         };
 
         // Weight distribution
@@ -1592,7 +1951,6 @@
         let audioFiles = {};
         let masterVolume = 0.8;
         let currentAmbient = null;
-        let ambientLoop = null;
 
         // Audio file paths
         const audioPaths = {
@@ -1706,11 +2064,11 @@
             const soundToggle = document.getElementById('sound-toggle');
 
             if (isMuted) {
-                soundToggle.textContent = '🔇';
+                soundToggle.innerHTML = '<span class="icon"><i class="bi bi-volume-mute-fill"></i></span>';
                 soundToggle.classList.add('muted');
                 stopAmbient();
             } else {
-                soundToggle.textContent = '🔊';
+                soundToggle.innerHTML = '<span class="icon"><i class="bi bi-volume-up-fill"></i></span>';
                 soundToggle.classList.remove('muted');
                 if (currentMission) {
                     playAmbientSound(currentMission);
@@ -1720,9 +2078,9 @@
 
         // Tutorial steps
         const tutorialSteps = [
-            { icon: "🎯", title: "Choose Your Mission", text: "Select an extreme environment for your robot deployment", steps: ["Pick a mission from the grid", "Each mission has unique challenges", "Watch the difficulty indicator"] },
-            { icon: "🔧", title: "Build Your Robot", text: "Configure your robot with 5 components", steps: ["Select 2 sensors (checkboxes)", "Pick 1 locomotion system", "Choose 1 power source", "Select 1 armor type"] },
-            { icon: "🚀", title: "Deploy & Score", text: "Deploy your robot and see how well it performs", steps: ["Get scored on component accuracy", "Learn why each component works", "Try to achieve 100%"] }
+            { icon: "bi-crosshair", title: "Choose Your Mission", text: "Select an extreme environment for your robot deployment", steps: ["Pick a mission from the grid", "Each mission has unique challenges", "Review the mission intelligence briefing"] },
+            { icon: "bi-tools", title: "Build Your Robot", text: "Configure your robot with 5 components", steps: ["Select 2 sensors (multiple selection)", "Pick 1 locomotion system", "Choose 1 power source", "Select 1 armor type"] },
+            { icon: "bi-rocket-takeoff", title: "Deploy & Score", text: "Deploy your robot and see how well it performs", steps: ["Get scored on component accuracy", "Learn why each component works", "Compare with the ideal robot reference"] }
         ];
 
         // Initialize
@@ -1750,7 +2108,7 @@
         // Update tutorial content
         function updateTutorialContent() {
             const step = tutorialSteps[tutorialStep];
-            document.getElementById('tutorial-icon').textContent = step.icon;
+            document.getElementById('tutorial-icon').innerHTML = `<span class="icon"><i class="${step.icon}"></i></span>`;
             document.getElementById('tutorial-title').textContent = step.title;
             document.getElementById('tutorial-text').textContent = step.text;
 
@@ -1762,7 +2120,7 @@
             `).join('');
             document.getElementById('tutorial-steps').innerHTML = stepsHtml;
 
-            document.getElementById('tutorial-btn').textContent = tutorialStep === tutorialSteps.length - 1 ? "Start Mission!" : "Next →";
+            document.getElementById('tutorial-btn').textContent = tutorialStep === tutorialSteps.length - 1 ? "Start Mission" : "Next";
         }
 
         // Next tutorial step
@@ -1784,18 +2142,22 @@
         // Render missions
         function renderMissions() {
             const grid = document.getElementById('mission-grid');
-            const difficultyLabels = { hard: { text: "Expert", emoji: "🔥" }, medium: { text: "Advanced", emoji: "⚡" }, easy: { text: "Beginner", emoji: "🌱" } };
+            const difficultyLabels = {
+                hard: "Expert",
+                medium: "Advanced",
+                easy: "Beginner"
+            };
 
             grid.innerHTML = Object.entries(missions).map(([id, m]) => `
                 <div class="mission-card" data-mission="${id}" onclick="selectMission('${id}')">
-                    <div class="mission-card-image"></div>
-                    <div class="mission-difficulty ${m.difficulty}">${difficultyLabels[m.difficulty].emoji} ${difficultyLabels[m.difficulty].text}</div>
+<div class="mission-card-image" style="background-image:url('${m.missionImage}');"></div>
+                    <div class="mission-difficulty ${m.difficulty}">${difficultyLabels[m.difficulty]}</div>
                     <div class="mission-card-content">
                         <h3>${m.name}</h3>
                         <p>${missionDescriptions[id]}</p>
                         <div class="mission-meta">
-                            <span class="mission-tag">🤖 Robot</span>
-                            <span class="mission-tag">${m.emoji}</span>
+                            <span class="mission-tag"><span class="icon"><i class="bi bi-robot"></i></span> Robot</span>
+                            <span class="mission-tag"><span class="icon"><i class="bi ${m.icon}"></i></span> ${m.name}</span>
                         </div>
                     </div>
                 </div>
@@ -1808,15 +2170,52 @@
                 const grid = document.getElementById(`${cat}-grid`);
                 grid.innerHTML = components[cat].map(comp => `
                     <div class="component-card tooltip" data-category="${cat}" data-id="${comp.id}" data-tooltip="${comp.tooltip}" onclick="selectComponent('${cat}', '${comp.id}')">
-                        <div class="component-icon">${comp.emoji}</div>
+                        <div class="component-icon"><span class="icon"><i class="bi ${comp.icon}"></i></span></div>
                         <div class="component-info">
                             <h4>${comp.name}</h4>
                             <p>${comp.desc}</p>
                         </div>
-                        <div class="check-indicator" style="font-size: 24px; color: var(--accent); display: none;">✓</div>
+                        <div class="check-indicator"><span class="icon"><i class="bi bi-check-lg"></i></span></div>
                     </div>
                 `).join('');
             });
+        }
+
+        // Render mission hint panel
+        function renderMissionHint(missionId) {
+            const hint = missionHints[missionId];
+            const hintContent = document.getElementById('hint-content');
+
+            hintContent.innerHTML = `
+                <div class="hint-item">
+                    <div class="hint-item-icon"><span class="icon"><i class="bi bi-geo-alt-fill"></i></span></div>
+                    <div class="hint-item-content">
+                        <h4>Operating Environment</h4>
+                        <p>${hint.location}</p>
+                    </div>
+                </div>
+                <div class="hint-item">
+                    <div class="hint-item-icon"><span class="icon"><i class="bi bi-exclamation-triangle-fill"></i></span></div>
+                    <div class="hint-item-content">
+                        <h4>Challenging Conditions</h4>
+                        <p>${hint.conditions}</p>
+                    </div>
+                </div>
+                <div class="hint-item">
+                    <div class="hint-item-icon"><span class="icon"><i class="bi bi-check-circle-fill"></i></span></div>
+                    <div class="hint-item-content">
+                        <h4>Key Requirements</h4>
+                        <p>${hint.requirements}</p>
+                    </div>
+                </div>
+                <div class="hint-item">
+                    <div class="hint-item-icon"><span class="icon"><i class="bi bi-lightbulb-fill"></i></span></div>
+                    <div class="hint-item-content">
+                        <h4>Design Guidance</h4>
+                        <p>${hint.formGuidance}</p>
+                    </div>
+                </div>
+            `;
         }
 
         // Select mission
@@ -1829,8 +2228,11 @@
             bgVideo.src = mission.video;
 
             document.getElementById('current-mission-name').textContent = mission.name;
-            document.getElementById('mission-icon').textContent = mission.emoji;
-            document.getElementById('robot-preview-visual').textContent = mission.robotEmoji;
+            document.getElementById('mission-icon').innerHTML = `<span class="icon"><i class="bi ${mission.robotIcon}"></i></span>`;
+            document.getElementById('robot-preview-visual').innerHTML = `<span class="icon"><i class="bi bi-robot"></i></span>`;
+
+            // Render mission hints
+            renderMissionHint(missionId);
 
             document.getElementById('phase-missions').classList.remove('active');
             document.getElementById('phase-selection').classList.add('active');
@@ -1928,30 +2330,29 @@
 
         // Update robot preview
         function updateRobotPreview() {
-            const mission = missions[currentMission];
-            document.getElementById('robot-preview-visual').textContent = mission?.robotEmoji || '🤖';
+            document.getElementById('robot-preview-visual').innerHTML = `<span class="icon"><i class="bi bi-robot"></i></span>`;
 
             const getName = (cat, id) => {
                 const comp = components[cat]?.find(c => c.id === id);
-                return comp ? comp.name : '—';
+                return comp ? comp.name : '--';
             };
 
             const s1 = selectedComponents.sensors[0];
             const s2 = selectedComponents.sensors[1];
 
-            document.getElementById('badge-s1').textContent = `S1: ${s1 ? getName('sensors', s1) : '—'}`;
+            document.getElementById('badge-s1').textContent = `S1: ${s1 ? getName('sensors', s1) : '--'}`;
             document.getElementById('badge-s1').className = 'component-badge' + (s1 ? ' active' : '');
 
-            document.getElementById('badge-s2').textContent = `S2: ${s2 ? getName('sensors', s2) : '—'}`;
+            document.getElementById('badge-s2').textContent = `S2: ${s2 ? getName('sensors', s2) : '--'}`;
             document.getElementById('badge-s2').className = 'component-badge' + (s2 ? ' active' : '');
 
-            document.getElementById('badge-loc').textContent = `Move: ${selectedComponents.locomotion ? getName('locomotion', selectedComponents.locomotion) : '—'}`;
+            document.getElementById('badge-loc').textContent = `Move: ${selectedComponents.locomotion ? getName('locomotion', selectedComponents.locomotion) : '--'}`;
             document.getElementById('badge-loc').className = 'component-badge' + (selectedComponents.locomotion ? ' active' : '');
 
-            document.getElementById('badge-pow').textContent = `Power: ${selectedComponents.power ? getName('power', selectedComponents.power) : '—'}`;
+            document.getElementById('badge-pow').textContent = `Power: ${selectedComponents.power ? getName('power', selectedComponents.power) : '--'}`;
             document.getElementById('badge-pow').className = 'component-badge' + (selectedComponents.power ? ' active' : '');
 
-            document.getElementById('badge-arm').textContent = `Armor: ${selectedComponents.armor ? getName('armor', selectedComponents.armor) : '—'}`;
+            document.getElementById('badge-arm').textContent = `Armor: ${selectedComponents.armor ? getName('armor', selectedComponents.armor) : '--'}`;
             document.getElementById('badge-arm').className = 'component-badge' + (selectedComponents.armor ? ' active' : '');
         }
 
@@ -2009,24 +2410,30 @@
             animateScore(score);
 
             const mission = missions[currentMission];
-            document.getElementById('robot-emoji').textContent = mission.robotEmoji;
-            document.getElementById('robot-caption').textContent = `${mission.name} — Robot Configuration`;
+            document.getElementById('robot-emoji').innerHTML = `<span class="icon"><i class="bi bi-robot"></i></span>`;
+            document.getElementById('robot-caption').textContent = `${mission.name} -- Robot Configuration`;
             document.getElementById('robot-badge').textContent = currentMission.toUpperCase() + ' ROBOT';
+
+            // Render ideal robot reference
+            const idealRobot = idealRobots[currentMission];
+            document.getElementById('ideal-robot-image').innerHTML = `<img src="${idealRobot.image}" alt="${idealRobot.name}" onerror="this.style.display='none'">`;
+            document.getElementById('ideal-robot-name').textContent = idealRobot.name;
+            document.getElementById('ideal-robot-desc').textContent = idealRobot.description;
 
             const feedbackCard = document.getElementById('feedback-card');
             feedbackCard.className = 'feedback-card';
             if (score >= 80) {
                 feedbackCard.classList.add('high');
-                document.getElementById('feedback-title').textContent = '🎉 Mission Success!';
-                document.getElementById('feedback-text').textContent = 'Your robot design is excellent! This configuration matches real-world engineering solutions.';
+                document.getElementById('feedback-title').textContent = 'Mission Success';
+                document.getElementById('feedback-text').textContent = 'Your robot design is excellent. This configuration matches real-world engineering solutions for this mission environment.';
             } else if (score >= 50) {
                 feedbackCard.classList.add('medium');
-                document.getElementById('feedback-title').textContent = '⚠️ Partial Success';
-                document.getElementById('feedback-text').textContent = 'Your design would function, but some choices could be optimized.';
+                document.getElementById('feedback-title').textContent = 'Partial Success';
+                document.getElementById('feedback-text').textContent = 'Your design would function, but some component choices could be optimized for better mission performance.';
             } else {
                 feedbackCard.classList.add('low');
-                document.getElementById('feedback-title').textContent = '❌ Design Challenge';
-                document.getElementById('feedback-text').textContent = 'Your current configuration needs improvement for this environment.';
+                document.getElementById('feedback-title').textContent = 'Design Challenge';
+                document.getElementById('feedback-text').textContent = 'Your current configuration needs improvement. Consider the mission intelligence briefing and ideal robot reference for better design choices.';
             }
 
             const breakdownList = document.getElementById('breakdown-list');
@@ -2035,7 +2442,9 @@
                 return `
                     <div class="breakdown-item">
                         <div class="breakdown-left">
-                            <div class="breakdown-icon ${item.correct ? 'correct' : 'incorrect'}">${item.correct ? '✓' : '✗'}</div>
+                            <div class="breakdown-icon ${item.correct ? 'correct' : 'incorrect'}">
+                                <span class="icon"><i class="bi ${item.correct ? 'bi-check-lg' : 'bi-x-lg'}"></i></span>
+                            </div>
                             <div>
                                 <div class="breakdown-category">${item.category}</div>
                                 <div class="breakdown-component">${compName}</div>
@@ -2056,10 +2465,10 @@
         function getComponentName(category, id) {
             if (category.includes('sensor')) {
                 const sensor = components.sensors.find(s => s.id === id);
-                return sensor ? `${sensor.emoji} ${sensor.name}` : id;
+                return sensor ? `${sensor.name}` : id || 'None';
             }
             const comp = components[category]?.find(c => c.id === id);
-            return comp ? `${comp.emoji} ${comp.name}` : id;
+            return comp ? `${comp.name}` : id || 'None';
         }
 
         // Animate score
@@ -2086,9 +2495,9 @@
         // Launch confetti
         function launchConfetti() {
             const container = document.getElementById('confetti-container');
-            const colors = ['#00D4FF', '#00FF88', '#FF6B35', '#FFD93D', '#FF4757'];
+            const colors = ['#0ea5e9', '#22c55e', '#f59e0b', '#ef4444', '#8b5cf6'];
 
-            for (let i = 0; i < 100; i++) {
+            for (let i = 0; i < 80; i++) {
                 setTimeout(() => {
                     const confetti = document.createElement('div');
                     confetti.className = 'confetti';
@@ -2107,7 +2516,7 @@
         function shareScore() {
             const { score } = calculateScore();
             const mission = missions[currentMission];
-            const text = `🤖 Robot Command Center\n${mission.name}\nScore: ${score}%\nCan you beat my score? 🚀`;
+            const text = `Robot Command Center\n${mission.name}\nScore: ${score}%\nCan you beat my score?`;
 
             if (navigator.share) {
                 navigator.share({
@@ -2117,7 +2526,7 @@
                 });
             } else {
                 navigator.clipboard.writeText(text + '\n' + window.location.href);
-                alert('Score copied to clipboard!');
+                alert('Score copied to clipboard');
             }
         }
 
@@ -2125,7 +2534,9 @@
         function toggleTheme() {
             isDarkTheme = !isDarkTheme;
             document.body.setAttribute('data-theme', isDarkTheme ? 'dark' : 'light');
-            document.querySelector('.theme-toggle').textContent = isDarkTheme ? '🌙' : '☀️';
+            document.querySelector('.theme-toggle').innerHTML = isDarkTheme
+                ? '<span class="icon"><i class="bi bi-moon-fill"></i></span>'
+                : '<span class="icon"><i class="bi bi-sun-fill"></i></span>';
         }
 
         // Navigation functions
@@ -2628,3 +3039,5 @@
 })();
 
 </script>
+</body>
+</html>
