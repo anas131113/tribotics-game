@@ -124,8 +124,8 @@
             ],
             power: [
                 { id: "battery", name: "Li-ion Battery", desc: "High-capacity energy storage", icon: "bi-battery-full", tooltip: "Lightweight for jungle/arctic" },
-                { id: "rtg", name: "Nuclear RTG", desc: "Radioisotope generator for remote power", icon: "bi-nuclear", tooltip: "Works where sun cannot reach" },
-                { id: "solar", name: "Solar Panels", desc: "Photovoltaic arrays for sustained power", icon: "bi-solar", tooltip: "Unlimited power in space/desert" },
+                { id: "rtg", name: "Nuclear RTG", desc: "Radioisotope generator for remote power", icon: "bi-exclamation-triangle-fill", tooltip: "Works where sun cannot reach" },
+                { id: "solar", name: "Solar Panels", desc: "Photovoltaic arrays for sustained power", icon: "bi-brightness-high-fill", tooltip: "Unlimited power in space/desert" },
                 { id: "tethered", name: "Tethered Cable", desc: "Direct power from surface station", icon: "bi-plug", tooltip: "Limited but unlimited power" }
             ],
             armor: [

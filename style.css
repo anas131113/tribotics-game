@@ -1441,3 +1441,106 @@
             .ideal-robot-image { width: 100%; height: 180px; }
             .hint-content { grid-template-columns: 1fr; }
         }
+/* ===== Enhanced Footer ===== */
+.app-footer {
+    margin-top: 80px;
+    padding: 30px 16px;
+    background: linear-gradient(
+        180deg,
+        transparent,
+        rgba(14, 165, 233, 0.05)
+    );
+    border-top: 1px solid var(--surface-light);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* subtle animated glow line */
+.app-footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--primary),
+        var(--accent),
+        transparent
+    );
+    animation: footerGlow 4s linear infinite;
+}
+
+@keyframes footerGlow {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(50%); }
+}
+
+.footer-text {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+}
+
+/* authors container */
+.footer-authors {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+/* each name */
+.author {
+    position: relative;
+    font-size: 0.9rem;
+    color: var(--primary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+/* glowing dot */
+.author .dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent);
+    animation: pulseDot 2s infinite;
+}
+
+/* hover effect */
+.author:hover {
+    color: var(--accent);
+    transform: translateY(-2px) scale(1.05);
+}
+
+/* underline animation */
+.author::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: 0.3s;
+    transform: translateX(-50%);
+}
+
+.author:hover::after {
+    width: 100%;
+}
+
+/* dot animation */
+@keyframes pulseDot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
